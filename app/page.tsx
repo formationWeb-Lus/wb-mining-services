@@ -12,6 +12,8 @@ import {
   HardHat,
   Leaf,
   Mail,
+  CheckCircle2,
+  ClipboardList,
   MapPin,
   Menu,
   Phone,
@@ -63,8 +65,8 @@ export default function HomePage() {
             <Image
               src="/logo/wb-mining-services.jpeg"
               alt="WB Mining Services"
-              width={160}
-              height={50}
+              width={190}
+              height={64}
               priority
               className="logo"
             />
@@ -83,7 +85,7 @@ export default function HomePage() {
             ))}
           </nav>
 
-          <Link href="/contact" className="quote-btn">
+          <Link href="#devis" className="quote-btn">
             Demander un devis <ArrowRight size={15} />
           </Link>
 
@@ -150,18 +152,19 @@ export default function HomePage() {
       <section className="hero" id="accueil">
         <div className="hero-inner">
           <div className="hero-copy">
-            <div className="eyebrow">EXPLOITATION • SERVICES • SOLUTIONS DURABLES</div>
+            <div className="eyebrow">MINING • INDUSTRIE • COMMERCE • SERVICES</div>
 
             <h1>
-              Votre partenaire de confiance
+              Des solutions intégrées
               <br />
-              dans le <span>secteur minier et industriel</span>
+              <span>pour vos projets</span>
             </h1>
 
             <p>
-              WB MINING SERVICES SARL accompagne les entreprises, les institutions
-              et les partenaires dans leurs projets miniers, industriels et commerciaux
-              en RDC et à l&apos;international.
+              Entreprise congolaise multiservices, WB MINING SERVICES SARL accompagne
+              les entreprises minières, industrielles et commerciales, les institutions,
+              organisations, entrepreneurs et particuliers avec des solutions fiables,
+              réactives et adaptées à leurs exigences opérationnelles.
             </p>
 
             <div className="hero-actions">
@@ -174,7 +177,6 @@ export default function HomePage() {
             </div>
           </div>
 
-          <QuoteForm />
         </div>
 
         <div className="trust-strip">
@@ -210,10 +212,10 @@ export default function HomePage() {
           <h2>WB MINING SERVICES <span>SARL</span></h2>
           <h3>Une expertise au service de vos ambitions</h3>
           <p>
-            Nous sommes une entreprise spécialisée dans les activités minières,
-            industrielles et commerciales. Notre mission est de fournir des solutions
-            innovantes, fiables et durables pour répondre aux besoins de nos clients
-            et contribuer au développement économique.
+            WB MINING SERVICES SARL est une entreprise congolaise multiservices qui accompagne
+            les entreprises minières, industrielles et commerciales, les institutions,
+            les organisations, les entrepreneurs et les particuliers. Nous proposons des
+            solutions fiables, réactives et adaptées aux réalités de chaque projet.
           </p>
           <Link href="/a-propos" className="primary-btn">
             Découvrir notre entreprise <ArrowRight size={16} />
@@ -241,14 +243,19 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="service-grid">
-          <ServiceCard icon={<HardHat />} title="Exploitation minière" text="Extraction et valorisation des ressources minières avec rigueur." />
-          <ServiceCard icon={<Wrench />} title="Services industriels" text="Maintenance, fournitures d'équipements et support technique." />
-          <ServiceCard icon={<Truck />} title="Commerce général" text="Fourniture globale de biens et matériaux industriels." />
-          <ServiceCard icon={<Factory />} title="Conseil & Ingénierie" text="Études de faisabilité, accompagnement et expertise technique." />
-          <ServiceCard icon={<Truck />} title="Transport & Logistique" text="Acheminement sécurisé, rapide et efficace sur site." />
-          <ServiceCard icon={<Leaf />} title="Environnement" text="Solutions écoresponsables pour une exploitation durable." />
+        <div className="service-grid" aria-label="Galerie défilante de nos services">
+          <ServiceCard icon={<HardHat />} title="Façonnage de briques à bloc ciments" image="/images/faconage.jpeg" text="Accompagnement des opérations et besoins des sites miniers." />
+          <ServiceCard icon={<Wrench />} title="Construction et génie civil" image="/images/construction.jpeg" text="Maintenance, fournitures d'équipements et support technique." />
+          <ServiceCard icon={<Truck />} title="Nettoyage industriel, commercial et domestique" image="/images/netoyage.jpeg" text="Fourniture de biens, matériels et matériaux adaptés." />
+          <ServiceCard icon={<Factory />} title="Sécurité électrique et solutions techniques" image="/images/fince.jpeg" text="Accompagnement de projets et solutions de construction." />
+          <ServiceCard icon={<Truck />} title="Recrutement et placement des mains-d'oeuvres spécialisées" image="/images/recrutement.jpeg" text="Acheminement organisé des équipements et marchandises." />
+          <ServiceCard icon={<Leaf />} title="Agriculture et élevage" image="/images/agricuture.jpeg" text="Des réponses adaptées aux besoins opérationnels et durables." />
+          <ServiceCard icon={<Leaf />} title="Restauration et hébergement du personnel" image="/images/restauration.jpeg" text="Des réponses adaptées aux besoins opérationnels et durables." />
+          <ServiceCard icon={<Leaf />} title="Maintenance industrielle" image="/images/constru indi.jpeg" text="Des réponses adaptées aux besoins opérationnels et durables." />
+          <ServiceCard icon={<Leaf />} title="Activité de courtage, de commission et d'intermédiation commerciale" image="/images/activitecourtage.jpeg" text="Des réponses adaptées aux besoins opérationnels et durables." />
+          <ServiceCard icon={<Leaf />} title="Transport et logistique" image="/images/logistique.jpeg" text="Des réponses adaptées aux besoins opérationnels et durables." />
         </div>
+        <p className="scroll-hint"><ArrowRight size={14} /> Faites défiler pour découvrir tous nos services</p>
       </section>
 
       {/* SECTORS */}
@@ -274,6 +281,48 @@ export default function HomePage() {
             <Sector title="International" icon={<Globe2 />} image="/images/international.jpg" />
           </div>
         </div>
+      </section>
+
+      {/* WHY WB */}
+      <section className="why-section section">
+        <div className="section-heading">
+          <div>
+            <div className="eyebrow dark">POURQUOI WB MINING SERVICES SARL ?</div>
+            <h2>Un partenaire engagé à vos côtés</h2>
+            <p>Une approche axée sur la fiabilité, la réactivité et l’adaptation à vos besoins.</p>
+          </div>
+        </div>
+        <div className="why-grid">
+          <div className="why-card"><ShieldCheck /><h3>Fiabilité</h3><p>Des prestations pensées pour répondre à vos exigences et à vos objectifs.</p></div>
+          <div className="why-card"><Users /><h3>Approche multiservices</h3><p>Un interlocuteur pour des besoins variés dans les secteurs professionnels et privés.</p></div>
+          <div className="why-card"><Handshake /><h3>Partenariat</h3><p>Une collaboration fondée sur l’écoute, la clarté et le suivi des demandes.</p></div>
+          <div className="why-card"><ClipboardList /><h3>Méthode structurée</h3><p>Comprendre le besoin, étudier les options et proposer une réponse adaptée.</p></div>
+        </div>
+      </section>
+
+      {/* MÉTHODE */}
+      <section className="method-section">
+        <div className="method-inner">
+          <div>
+            <div className="eyebrow">NOTRE MÉTHODE D’INTERVENTION</div>
+            <h2>De votre besoin à une solution adaptée</h2>
+          </div>
+          <div className="method-steps">
+            <div><span>01</span><strong>Écoute</strong><p>Nous prenons connaissance de votre besoin et de vos contraintes.</p></div>
+            <div><span>02</span><strong>Étude</strong><p>Nous analysons la demande et les solutions envisageables.</p></div>
+            <div><span>03</span><strong>Proposition</strong><p>Nous revenons vers vous avec une réponse adaptée à votre projet.</p></div>
+          </div>
+        </div>
+      </section>
+
+      {/* DEMANDE DE DEVIS EN FIN DE PARCOURS */}
+      <section className="quote-section" id="devis">
+        <div className="quote-section-intro">
+          <div className="eyebrow dark">PARLONS DE VOTRE PROJET</div>
+          <h2>Vous avez un besoin ? Étudions-le ensemble.</h2>
+          <p>Parlez-nous de votre projet. Notre équipe vous reviendra dans un bref délai.</p>
+        </div>
+        <QuoteForm />
       </section>
 
       {/* CONTACT CTA */}
@@ -317,7 +366,7 @@ export default function HomePage() {
         .navbar { height: 80px; background: #fff; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
         .nav-inner { max-width: 1240px; height: 100%; margin: auto; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; gap: 30px; }
         .brand { display: flex; align-items: center; height: 100%; }
-        .logo { max-height: 52px; width: auto; object-fit: contain; }
+        .logo { max-height: 62px; width: auto; object-fit: contain; }
 
         .nav-links { display: flex; align-items: center; justify-content: center; gap: 28px; flex: 1; height: 100%; }
         .nav-links a { height: 100%; display: flex; align-items: center; font-size: 14px; font-weight: 600; color: #334155; position: relative; }
@@ -439,10 +488,10 @@ export default function HomePage() {
             linear-gradient(90deg, rgba(2,23,49,.95) 0%, rgba(2,23,49,.85) 45%, rgba(2,23,49,.4) 70%, rgba(2,23,49,.85) 100%),
             url("/images/engin.png");
           background-repeat: no-repeat;
-          background-position: 80% center;
-          background-size: contain;
+          background-position: center;
+          background-size: cover;
         }
-        .hero-inner { max-width: 1240px; margin: auto; padding: 60px 20px 50px; display: flex; justify-content: space-between; align-items: center; gap: 40px; }
+        .hero-inner { max-width: 1240px; margin: auto; padding: 100px 20px 110px; display: flex; justify-content: space-between; align-items: center; gap: 40px; min-height: 490px; }
         .hero-copy { max-width: 680px; }
         .eyebrow { color: #facc15; font-size: 12px; font-weight: 800; letter-spacing: 1.2px; margin-bottom: 12px; text-transform: uppercase; }
         .hero h1 { font-size: 42px; line-height: 1.15; margin: 0 0 16px; font-weight: 800; letter-spacing: -.5px; }
@@ -453,7 +502,7 @@ export default function HomePage() {
         .outline-btn:hover { background: rgba(250, 204, 21, 0.1); }
 
         /* FORMULAIRE HERO */
-        .quote-form { width: 340px; background: #071b35; border: 2px solid #facc15; border-radius: 12px; padding: 22px; box-shadow: 0 20px 35px rgba(0,0,0,.3); flex-shrink: 0; }
+        .quote-form { width: 100%; max-width: 480px; background: #071b35; border: 2px solid #facc15; border-radius: 12px; padding: 22px; box-shadow: 0 20px 35px rgba(0,0,0,.3); flex-shrink: 0; }
         .quote-title { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; }
         .quote-title svg { color: #facc15; flex-shrink: 0; }
         .quote-title h3 { margin: 0; font-size: 18px; color: #fff; font-weight: 700; }
@@ -519,8 +568,16 @@ export default function HomePage() {
         .section-heading h2 { margin: 4px 0 6px; font-size: 26px; font-weight: 800; }
         .section-heading p { margin: 0; font-size: 13px; color: #64748b; }
         
-        .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-        .service-card { background: white; border-radius: 10px; padding: 24px; box-shadow: 0 4px 12px rgba(0,0,0,.03); border: 1px solid #e2e8f0; transition: transform 0.2s; position: relative; }
+        .service-grid { display: flex; gap: 18px; overflow-x: auto; padding: 4px 2px 18px; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: #facc15 #e2e8f0; }
+        .service-grid::-webkit-scrollbar { height: 8px; }
+        .service-grid::-webkit-scrollbar-track { background: #e2e8f0; border-radius: 20px; }
+        .service-grid::-webkit-scrollbar-thumb { background: #facc15; border-radius: 20px; }
+        .scroll-hint { display: flex; align-items: center; gap: 8px; justify-content: flex-end; color: #64748b; font-size: 12px; margin: 8px 2px 0; }
+        .service-card { background: white; border-radius: 10px; padding: 0 0 22px; box-shadow: 0 4px 12px rgba(0,0,0,.03); border: 1px solid #e2e8f0; transition: transform 0.2s; position: relative; flex: 0 0 280px; overflow: hidden; scroll-snap-align: start; }
+        .service-photo { height: 155px; background-size: cover; background-position: center; position: relative; }
+        .service-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(7,27,53,.55)); }
+        .service-card-content { padding: 18px 20px 0; }
+        .service-card-content > svg { width: 30px; height: 30px; color: #d97706; margin-bottom: 10px; }
         .service-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,.06); }
         .service-card svg { width: 36px; height: 36px; color: #d97706; margin-bottom: 12px; }
         .service-card h4 { font-size: 15px; margin: 0 0 8px; font-weight: 700; color: #0f172a; }
@@ -533,7 +590,8 @@ export default function HomePage() {
         .sector-intro h2 span { color: #facc15; }
         .sector-intro p { font-size: 13px; line-height: 1.6; color: #cbd5e1; margin: 0 0 24px; }
         
-        .sector-cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+        .sector-cards { display: flex; gap: 12px; overflow-x: auto; padding: 4px 2px 14px; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: #facc15 rgba(255,255,255,.15); }
+        .sector-cards .sector-card { flex: 0 0 170px; scroll-snap-align: start; }
         .sector-card { height: 160px; border-radius: 8px; overflow: hidden; position: relative; background-size: cover; background-position: center; display: flex; align-items: flex-end; transition: transform 0.2s; }
         .sector-card:hover { transform: scale(1.02); }
         .sector-card::before { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 30%, rgba(0,0,0,.85)); }
@@ -545,6 +603,24 @@ export default function HomePage() {
         .contact-cta h2 { margin: 4px 0 6px; font-size: 28px; font-weight: 800; }
         .contact-cta p { margin: 0; font-size: 14px; color: #64748b; }
         
+        .why-section { padding-top: 70px; padding-bottom: 70px; }
+        .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+        .why-card { border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px; background: #fff; }
+        .why-card svg { width: 30px; height: 30px; color: #d97706; margin-bottom: 12px; }
+        .why-card h3 { font-size: 16px; margin: 0 0 8px; }
+        .why-card p { font-size: 13px; color: #64748b; line-height: 1.6; margin: 0; }
+        .method-section { background: #071b35; color: white; padding: 60px 20px; }
+        .method-inner { max-width: 1240px; margin: auto; }
+        .method-inner h2 { margin: 0; font-size: 28px; }
+        .method-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 30px; }
+        .method-steps > div { border-top: 1px solid rgba(250,204,21,.5); padding-top: 18px; }
+        .method-steps span { display: block; color: #facc15; font-size: 24px; font-weight: 800; margin-bottom: 10px; }
+        .method-steps strong { font-size: 16px; }
+        .method-steps p { font-size: 13px; color: #cbd5e1; line-height: 1.6; }
+        .quote-section { max-width: 1080px; margin: auto; padding: 76px 20px; display: grid; grid-template-columns: 1fr 480px; gap: 48px; align-items: center; }
+        .quote-section-intro h2 { font-size: 30px; line-height: 1.2; margin: 0 0 14px; }
+        .quote-section-intro p { color: #64748b; line-height: 1.7; }
+        .quote-section .quote-form { justify-self: end; }
         /* FOOTER */
         .footer { background: #071b35; color: #94a3b8; display: flex; justify-content: space-between; padding: 24px max(20px, calc((100% - 1240px)/2)); font-size: 12px; border-top: 1px solid rgba(255,255,255,0.05); }
 
@@ -554,7 +630,9 @@ export default function HomePage() {
           .about-image { height: 260px; }
           .about-content { border-right: 0; padding-right: 0; }
           .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-          .service-grid { grid-template-columns: repeat(2, 1fr); }
+          .why-grid { grid-template-columns: repeat(2, 1fr); }
+          .quote-section { grid-template-columns: 1fr; gap: 24px; }
+          .quote-section .quote-form { justify-self: stretch; max-width: none; }
           .sectors-inner { grid-template-columns: 1fr; }
           .sector-cards { grid-template-columns: repeat(3, 1fr); }
         }
@@ -577,7 +655,13 @@ export default function HomePage() {
           .hero h1 { font-size: 30px; }
           .trust-strip { grid-template-columns: 1fr; }
           .trust-item { border-right: 0; justify-content: flex-start; }
-          .service-grid { grid-template-columns: 1fr; }
+          .service-card { flex-basis: 82vw; max-width: 320px; }
+          .why-grid { grid-template-columns: 1fr; }
+          .method-steps { grid-template-columns: 1fr; gap: 10px; }
+          .quote-section { padding: 52px 20px; }
+          .quote-section-intro h2 { font-size: 25px; }
+          .logo { max-height: 54px; max-width: 210px; }
+          .nav-inner { padding: 0 16px; gap: 12px; }
           .sector-cards { grid-template-columns: repeat(2, 1fr); }
           .contact-cta { flex-direction: column; text-align: center; }
           .footer { flex-direction: column; gap: 8px; text-align: center; }
@@ -594,7 +678,7 @@ function QuoteForm() {
         <Mail size={28} />
         <div>
           <h3>Demander un devis</h3>
-          <p>Parlez-nous de votre projet, nous répondons sous 24h.</p>
+          <p>Parlez-nous de votre projet. Notre équipe vous reviendra dans un bref délai.</p>
         </div>
       </div>
       <input placeholder="Nom complet" />
@@ -602,7 +686,7 @@ function QuoteForm() {
       <input placeholder="Téléphone (+243...)" />
       <select defaultValue="">
         <option value="" disabled>Type de demande</option>
-        <option>Exploitation minière</option>
+        <option>Mines et chantiers</option>
         <option>Services industriels</option>
         <option>Commerce général</option>
         <option>D'autres services complémentaires</option>
@@ -641,13 +725,16 @@ function Stat({ icon, value, label }: { icon: React.ReactNode; value: string; la
   );
 }
 
-function ServiceCard({ icon, title, text }: { icon: React.ReactNode; title: string; text: string }) {
+function ServiceCard({ icon, title, text, image }: { icon: React.ReactNode; title: string; text: string; image: string }) {
   return (
-    <div className="service-card">
-      {icon}
-      <h4>{title}</h4>
-      <p>{text}</p>
-    </div>
+    <article className="service-card">
+      <div className="service-photo" role="img" aria-label={title} style={{ backgroundImage: `url("${image}")` }} />
+      <div className="service-card-content">
+        {icon}
+        <h4>{title}</h4>
+        <p>{text}</p>
+      </div>
+    </article>
   );
 }
 
