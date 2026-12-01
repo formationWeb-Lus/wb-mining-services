@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import MobileNavbar from "./componens/mobilenavbar";
 import {
   Blocks,
   HardHat,
@@ -222,38 +223,7 @@ export default function HomePage() {
   return (
     <main className="wb-page">
       {/* NAVBAR */}
-      <header className="navbar">
-        <div className="nav-inner">
-          <Link href="/" className="brand" aria-label="WB Mining Services - Accueil">
-            <Image
-              src="/logo/wb-mining-services.jpeg"
-              alt="WB Mining Services"
-              width={190}
-              height={64}
-              priority
-              className="logo"
-            />
-          </Link>
-
-          <nav className="nav-links" aria-label="Navigation principale">
-            {navLinks.map((item, index) => (
-              <Link
-                key={item.name}
-                href={item.href}
-                className={index === 0 ? "active" : ""}
-              >
-                {item.name}
-              </Link>
-            ))}
-          </nav>
-
-          <div className="nav-cta">
-            <Link href="/contact?type=devis" className="nav-devis-btn">
-              Demander un devis
-            </Link>
-          </div>
-        </div>
-      </header>
+      <MobileNavbar />
 
       {/* HERO */}
       <section className="hero" id="accueil">
@@ -357,10 +327,6 @@ export default function HomePage() {
           <div className="section-heading">
             <span className="eyebrow dark">NOS SERVICES</span>
             <h2>Nos domaines d'intervention</h2>
-            <p>
-              Les 12 services de WB MINING SERVICES SARL, présentés sous forme de cartes illustrées
-              renvoyant vers leurs descriptions détaillées.
-            </p>
           </div>
 
           <div className="service-grid" aria-label="Galerie de nos 12 services">
@@ -991,20 +957,61 @@ export default function HomePage() {
           .about-layout { grid-template-columns: 1fr; }
           .about-badge { right: 12px; }
         }
+        .nav-menu { display: flex; align-items: center; gap: 26px; }
+        .mobile-menu-button {
+          display: none;
+          align-items: center;
+          justify-content: center;
+          width: 44px;
+          height: 44px;
+          border: 1px solid #e2e8f0;
+          border-radius: 7px;
+          background: #fff;
+          color: #071b35;
+          cursor: pointer;
+        }
         @media (max-width: 850px) {
-          .navbar { height: auto; min-height: 76px; }
-          .nav-inner { padding: 10px 18px; flex-direction: column; gap: 8px; }
-          .nav-links { height: auto; width: 100%; justify-content: center; flex-wrap: wrap; gap: 8px 18px; }
-          .nav-links a { min-height: 30px; font-size: 12px; }
-          .nav-cta { display: none; }
+          .navbar { height: auto; min-height: 72px; }
+          .nav-inner { padding: 10px 18px; flex-direction: row; gap: 12px; position: relative; }
+          .mobile-menu-button { display: inline-flex; margin-left: auto; }
+          .nav-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            z-index: 40;
+            padding: 16px 20px 20px;
+            background: #fff;
+            box-shadow: 0 12px 18px rgba(0,0,0,.12);
+            flex-direction: column;
+            align-items: stretch;
+            gap: 14px;
+          }
+          .nav-menu.is-open { display: flex; }
+          .nav-links {
+            display: flex;
+            width: 100%;
+            height: auto;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 0;
+          }
+          .nav-links a {
+            min-height: 44px;
+            justify-content: flex-start;
+            font-size: 14px;
+            border-bottom: 1px solid #e2e8f0;
+          }
+          .nav-links a:hover, .nav-links a.active { border-bottom-color: #facc15; }
+          .nav-cta { display: block; }
+          .nav-devis-btn { width: 100%; min-height: 44px; }
           .hero { min-height: 520px; }
           .hero-inner { padding: 70px 22px; }
           .hero p { font-size: 15px; }
           .cards-three { grid-template-columns: 1fr; }
         }
         @media (max-width: 520px) {
-          .nav-links { gap: 4px 12px; }
-          .nav-links a { font-size: 11px; }
           .hero { min-height: 590px; }
           .hero-actions { align-items: stretch; flex-direction: column; }
           .hero-actions a { width: 100%; text-align: center; }
