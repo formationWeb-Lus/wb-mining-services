@@ -78,7 +78,7 @@ export default function ContactPage() {
         <div className="nav-inner">
           <Link href="/" className="brand">
             <Image
-              src="/logo/wb-mining-services.jpeg"
+              src="/logo/wb-mining-services.jpg"
               alt="WB Mining Services"
               width={160}
               height={50}

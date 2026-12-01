@@ -28,7 +28,7 @@ export default function MobileNavbar() {
           onClick={closeMenu}
         >
           <Image
-            src="/logo/wb-mining-services.jpeg"
+            src="/logo/wb-mining-services.jpg"
             alt="WB Mining Services"
             width={190}
             height={64}

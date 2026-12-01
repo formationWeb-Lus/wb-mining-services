@@ -263,7 +263,7 @@ export default function HomePage() {
             <div className="metric-sep" />
             <div className="metric-box">
               <strong>7</strong>
-              <span>Secteurs accompagnés</span>
+              <span>Secteurs D'activité</span>
             </div>
             <div className="metric-sep" />
             <div className="metric-box">

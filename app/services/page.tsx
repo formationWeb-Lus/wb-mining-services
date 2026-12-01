@@ -382,7 +382,7 @@ export default function ServicesPage() {
             onClick={closeMenu}
           >
             <Image
-              src="/logo/wb-mining-services.jpeg"
+              src="/logo/wb-mining-services.jpg"
               alt="WB Mining Services SARL"
               width={185}
               height={62}
