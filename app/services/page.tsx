@@ -78,7 +78,7 @@ const servicesList: ServiceDetail[] = [
       "Solutions d'approvisionnement en matériels, EPI, outillages, matériaux et pièces de rechange avec traçabilité.",
     description:
       "WB MINING SERVICES SARL accompagne les entreprises, institutions et organisations dans leurs besoins en fournitures, matériels et équipements divers à travers des solutions d'approvisionnement flexibles, fiables et adaptées à leurs exigences. Nous accordons une attention particulière à la qualité des produits, à leur conformité, à la traçabilité des commandes et au respect des délais de livraison.",
-    image: "/images/travail.png",
+    image: "/images/travail.jpeg",
     icon: PackageCheck,
     activities: [
       "Fourniture de matériels industriels et miniers.",

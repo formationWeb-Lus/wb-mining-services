@@ -52,13 +52,13 @@ const interventionCapacities = [
     title: "Coordination multiservices sur site",
     description:
       "Prise en charge de prestations complémentaires auprès d'un interlocuteur unique, adaptée aux contraintes opérationnelles et aux exigences de sécurité.",
-    image: "/images/industrie.jpg",
+    image: "/images/industrie.jpeg",
   },
   {
     title: "Mobilisation d'équipements et fournitures",
     description:
       "Identification, approvisionnement et mise à disposition de matériels, EPI, pièces de rechange et matériaux conformes aux spécifications demandées.",
-    image: "/images/travail.png",
+    image: "/images/travai.jpeg",
   },
   {
     title: "Exécution technique et suivi rigoureux",
