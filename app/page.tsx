@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import MobileNavbar from "./componens/mobilenavbar";
+import MobileNavbar from "./components/mobilenavbar";
 import {
   Blocks,
   HardHat,

@@ -33,11 +33,8 @@ export default function ContactPage() {
 
   const navLinks = [
     { name: "Accueil", href: "/" },
-    { name: "À propos", href: "/a-propos" },
     { name: "Services", href: "/services" },
-    { name: "Secteurs", href: "/secteurs" },
-    { name: "Réalisations", href: "/realisations" },
-    { name: "Actualités", href: "/actualites" },
+    { name: "Actualités", href: "/news" },
     { name: "Contact", href: "/contact" },
   ];
 
