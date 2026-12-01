@@ -1,67 +1,230 @@
-'use client';
-
-import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowRight,
-  ChevronDown,
-  Factory,
-  Globe2,
-  Handshake,
+  Blocks,
   HardHat,
-  Leaf,
-  Mail,
-  CheckCircle2,
-  ClipboardList,
-  MapPin,
-  Menu,
-  Phone,
-  ShieldCheck,
-  Truck,
+  Sparkles,
+  Zap,
   Users,
+  Sprout,
+  UtensilsCrossed,
   Wrench,
-  X,
+  Handshake,
+  Truck,
+  PackageCheck,
+  Pickaxe,
+  ArrowUpRight,
+  MapPin,
+  CheckCircle2,
 } from "lucide-react";
 
-export default function HomePage() {
-  const [menuOpen, setMenuOpen] = useState(false);
-
- const navLinks = [
+const navLinks = [
   { name: "Accueil", href: "/" },
-  { name: "À propos", href: "/about" },
-  { name: "Services", href: "/services" },
-  { name: "Secteurs", href: "/sectors" },
-  { name: "Réalisations", href: "/projects" },
+  { name: "À propos de nous", href: "/about" },
+  { name: "Nos services", href: "/services" },
+  { name: "Nos réalisations", href: "/projects" },
   { name: "Actualités", href: "/news" },
-  { name: "Contact", href: "/contact" },
 ];
 
+const domainCards = [
+  {
+    num: "01",
+    slug: "faconnage-briques-bloc-ciments",
+    icon: Blocks,
+    title: "Façonnage de briques à bloc ciments",
+    desc: "Fabrication de blocs de béton et briques calibrées pour chantiers, clôtures, bases-vie et bâtiments.",
+    href: "/services#faconnage-briques-bloc-ciments",
+    image: "/images/faconage.jpeg",
+  },
+  {
+    num: "02",
+    slug: "construction-genie-civil",
+    icon: HardHat,
+    title: "Construction et génie civil",
+    desc: "Réalisation d'ouvrages, terrassement, aménagement de sites et réhabilitation d'infrastructures.",
+    href: "/services#construction-genie-civil",
+    image: "/images/construction.jpeg",
+  },
+  {
+    num: "03",
+    slug: "nettoyage-industriel-commercial-domestique",
+    icon: Sparkles,
+    title: "Nettoyage industriel, commercial et domestique",
+    desc: "Entretien, assainissement et propreté des sites industriels, bureaux, commerces et résidences.",
+    href: "/services#nettoyage-industriel-commercial-domestique",
+    image: "/images/netoyage.jpeg",
+  },
+  {
+    num: "04",
+    slug: "securite-electrique-solutions-techniques",
+    icon: Zap,
+    title: "Sécurité électrique et solutions techniques",
+    desc: "Installations électriques sécurisées, contrôle des équipements et solutions techniques adaptées aux sites.",
+    href: "/services#securite-electrique-solutions-techniques",
+    image: "/images/fince.jpeg",
+  },
+  {
+    num: "05",
+    slug: "recrutement-placement-main-doeuvre",
+    icon: Users,
+    title: "Recrutement et placement des mains-d'oeuvres spécialisées",
+    desc: "Sélection, mise à disposition et encadrement de profils qualifiés selon vos besoins opérationnels.",
+    href: "/services#recrutement-placement-main-doeuvre",
+    image: "/images/recrutement.jpeg",
+  },
+  {
+    num: "06",
+    slug: "agriculture-elevage",
+    icon: Sprout,
+    title: "Agriculture et élevage",
+    desc: "Production agricole et élevage structurés pour l'approvisionnement local et la sécurité alimentaire.",
+    href: "/services#agriculture-elevage",
+    image: "/images/agricuture.jpeg",
+  },
+  {
+    num: "07",
+    slug: "restauration-hebergement-personnel",
+    icon: UtensilsCrossed,
+    title: "Restauration et hébergement du personnel",
+    desc: "Préparation de repas et gestion de l'hébergement pour équipes en mission, bases-vie et entreprises.",
+    href: "/services#restauration-hebergement-personnel",
+    image: "/images/restauration.jpeg",
+  },
+  {
+    num: "08",
+    slug: "maintenance-industrielle",
+    icon: Wrench,
+    title: "Maintenance industrielle",
+    desc: "Maintenance préventive et corrective des machines, lignes et installations industrielles.",
+    href: "/services#maintenance-industrielle",
+    image: "/images/constru indi.jpeg",
+  },
+  {
+    num: "09",
+    slug: "courtage-commission-intermediation-commerciale",
+    icon: Handshake,
+    title: "Activité de courtage, de commission et d'intermédiation commerciale",
+    desc: "Mise en relation d'affaires, négociation commerciale et représentation pour transactions fiables.",
+    href: "/services#courtage-commission-intermediation-commerciale",
+    image: "/images/activitecourtage.jpeg",
+  },
+  {
+    num: "10",
+    slug: "transport-logistique",
+    icon: Truck,
+    title: "Transport et logistique",
+    desc: "Acheminement organisé de marchandises, matériels et fret avec suivi des délais sur site.",
+    href: "/services#transport-logistique",
+    image: "/images/logistique.jpeg",
+  },
+  {
+    num: "11",
+    slug: "fourniture-materiaux-equipements",
+    icon: PackageCheck,
+    title: "Fourniture de matériaux, équipements et consommables",
+    desc: "Approvisionnement en EPI, matériaux de construction, outillage et fournitures opérationnelles.",
+    href: "/services#fourniture-materiaux-equipements",
+    image: "/images/travail.png",
+  },
+  {
+    num: "12",
+    slug: "support-sous-traitance-miniere",
+    icon: Pickaxe,
+    title: "Support et sous-traitance minière",
+    desc: "Appui de terrain, coordination logistique et prestations associées aux opérations minières.",
+    href: "/services#support-sous-traitance-miniere",
+    image: "/images/travail.jpg",
+  },
+];
+
+const sectors = [
+  { name: "Mines", detail: "Sites d'extraction & sous-traitants" },
+  { name: "Industrie", detail: "Usines, ateliers & production" },
+  { name: "Commerce", detail: "Distribution & négoce" },
+  { name: "Institutions", detail: "Organismes publics & parapublics" },
+  { name: "Organisations", detail: "ONG & agences partenaires" },
+  { name: "Entrepreneuriat", detail: "PME & porteurs de projets" },
+  { name: "Particuliers", detail: "Prestations résidentielles & privées" },
+];
+
+const engagements = [
+  {
+    title: "Qualité",
+    desc: "Exécution conforme aux standards techniques et aux exigences de chaque client.",
+  },
+  {
+    title: "Sécurité",
+    desc: "Port des EPI, maîtrise des risques et respect strict des règles sur site.",
+  },
+  {
+    title: "Fiabilité",
+    desc: "Réactivité terrain, continuité de service et clarté des engagements.",
+  },
+  {
+    title: "Respect des délais",
+    desc: "Planification rigoureuse et livraison dans les temps convenus.",
+  },
+  {
+    title: "Création de valeur durable",
+    desc: "Compétences locales, partenariats responsables et performance dans la durée.",
+  },
+];
+
+const realisations = [
+  {
+    title: "Fourniture de blocs ciment et travaux d'aménagement",
+    zone: "Kolwezi, Lualaba",
+    detail: "Production de briques calibrées et exécution d'ouvrages de génie civil sur site.",
+    image: "/images/faconage.jpeg",
+  },
+  {
+    title: "Appui logistique et acheminement de matériel industriel",
+    zone: "Axe minier du Katanga",
+    detail: "Transport planifié d'équipements et coordination des approvisionnements.",
+    image: "/images/logistique.jpeg",
+  },
+  {
+    title: "Maintenance technique et nettoyage de sites opérationnels",
+    zone: "RDC",
+    detail: "Entretien préventif d'installations et assainissement continu des espaces de travail.",
+    image: "/images/construction.jpeg",
+  },
+];
+
+const actualites = [
+  {
+    date: "Décembre 2026",
+    tag: "Opérations",
+    title: "Extension des capacités d'intervention multiservices",
+    summary:
+      "Renforcement des équipes techniques et logistiques pour accompagner les entreprises, institutions et particuliers.",
+    href: "/news",
+  },
+  {
+    date: "Novembre 2026",
+    tag: "Sécurité & EPI",
+    title: "Rappel des standards EPI et sécurité sur chantier",
+    summary:
+      "Contrôle systématique des équipements de protection individuelle avant chaque déploiement sur site.",
+    href: "/news",
+  },
+  {
+    date: "Octobre 2026",
+    tag: "Partenariats",
+    title: "Accompagnement des PME, organisations et particuliers",
+    summary:
+      "Ouverture de formules de devis adaptées aux besoins ponctuels comme aux contrats récurrents.",
+    href: "/news",
+  },
+];
+
+export default function HomePage() {
   return (
     <main className="wb-page">
-      {/* TOP BAR */}
-      <div className="topbar">
-        <div className="topbar-inner">
-          <div className="contact-mini">
-            <span><Phone size={13} fill="currentColor" /> +243 979 380 002</span>
-            <span><Mail size={13} /> contact@wbminingservices.com</span>
-            <span><MapPin size={13} fill="currentColor" /> Kolwezi, RDC</span>
-          </div>
-
-          <div className="social-mini">
-            <span>in</span>
-            <span>f</span>
-            <span className="youtube">▶</span>
-            <span className="flag">🇨🇩</span>
-            <span>FR <ChevronDown size={11} /></span>
-          </div>
-        </div>
-      </div>
-
       {/* NAVBAR */}
       <header className="navbar">
         <div className="nav-inner">
-          <Link href="/" className="brand">
+          <Link href="/" className="brand" aria-label="WB Mining Services - Accueil">
             <Image
               src="/logo/wb-mining-services.jpeg"
               alt="WB Mining Services"
@@ -72,8 +235,7 @@ export default function HomePage() {
             />
           </Link>
 
-          {/* Navigation Ordinateur */}
-          <nav className="nav-links">
+          <nav className="nav-links" aria-label="Navigation principale">
             {navLinks.map((item, index) => (
               <Link
                 key={item.name}
@@ -85,663 +247,773 @@ export default function HomePage() {
             ))}
           </nav>
 
-          <Link href="#devis" className="quote-btn">
-            Demander un devis <ArrowRight size={15} />
-          </Link>
-
-          {/* Bouton Hamburger Mobile */}
-          <button
-            className="mobile-menu-btn"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
-          >
-            {menuOpen ? <X size={26} /> : <Menu size={26} />}
-          </button>
-        </div>
-
-        {/* Overlay Arrière-plan Mobile */}
-        <div
-          className={`mobile-overlay ${menuOpen ? "open" : ""}`}
-          onClick={() => setMenuOpen(false)}
-        />
-
-        {/* Menu Tiroir Mobile */}
-        <div className={`mobile-drawer ${menuOpen ? "open" : ""}`}>
-          <div className="mobile-drawer-header">
-            <span className="mobile-drawer-title">WB MINING SERVICES</span>
-            <button
-              className="mobile-close-btn"
-              onClick={() => setMenuOpen(false)}
-              aria-label="Fermer le menu"
-            >
-              <X size={24} />
-            </button>
-          </div>
-
-          <nav className="mobile-nav-links">
-            {navLinks.map((item, index) => (
-              <Link
-                key={item.name}
-                href={item.href}
-                className={index === 0 ? "active" : ""}
-                onClick={() => setMenuOpen(false)}
-              >
-                {item.name}
-              </Link>
-            ))}
-          </nav>
-
-          <div className="mobile-drawer-footer">
-            <Link
-              href="/contact"
-              className="primary-btn full-width"
-              onClick={() => setMenuOpen(false)}
-            >
-              Demander un devis <ArrowRight size={16} />
+          <div className="nav-cta">
+            <Link href="/contact?type=devis" className="nav-devis-btn">
+              Demander un devis
             </Link>
-
-            <div className="mobile-contact-info">
-              <p><Phone size={14} /> +243 979 380 002</p>
-              <p><Mail size={14} /> contact@wbminingservices.com</p>
-            </div>
           </div>
         </div>
       </header>
 
       {/* HERO */}
       <section className="hero" id="accueil">
+        <div className="hero-overlay" />
         <div className="hero-inner">
           <div className="hero-copy">
-            <div className="eyebrow">MINING • INDUSTRIE • COMMERCE • SERVICES</div>
-
-            <h1>
-              Des solutions intégrées
-              <br />
-              <span>pour vos projets</span>
-            </h1>
-
+            <div className="eyebrow">
+              <span className="eyebrow-dot" /> WB MINING SERVICES SARL
+            </div>
+            <h1>Des solutions multiservices intégrées pour accompagner vos ambitions.</h1>
             <p>
-              Entreprise congolaise multiservices, WB MINING SERVICES SARL accompagne
-              les entreprises minières, industrielles et commerciales, les institutions,
-              organisations, entrepreneurs et particuliers avec des solutions fiables,
-              réactives et adaptées à leurs exigences opérationnelles.
+              Entreprise congolaise multiservices, WB MINING SERVICES SARL accompagne les
+              entreprises minières, industrielles et commerciales, les institutions, les
+              organisations, les entrepreneurs et les particuliers avec des prestations
+              adaptées à leurs besoins opérationnels. Notre engagement : associer qualité,
+              réactivité, fiabilité et excellence opérationnelle pour contribuer à une
+              performance durable.
             </p>
-
             <div className="hero-actions">
               <Link href="/services" className="primary-btn">
-                Nos services <ArrowRight size={17} />
+                Découvrir nos services
               </Link>
-              <Link href="/contact" className="outline-btn">
-                Nous contacter
+              <Link href="/contact?type=devis" className="outline-btn">
+                Demander un devis
+              </Link>
+              <Link href="/contact" className="text-btn">
+                Parler à notre équipe
               </Link>
             </div>
           </div>
 
-        </div>
-
-        <div className="trust-strip">
-          <TrustItem icon={<ShieldCheck />} title="Fiabilité" text="Des solutions durables et sécurisées" />
-          <TrustItem icon={<Wrench />} title="Expertise" text="Une équipe qualifiée et expérimentée" />
-          <TrustItem icon={<Handshake />} title="Partenariat" text="Construisons ensemble votre succès" />
-          <TrustItem icon={<Leaf />} title="Engagement" text="Pour un avenir plus durable" />
-        </div>
-      </section>
-
-      {/* ABOUT */}
-      <section className="about section" id="a-propos">
-        <div className="about-image">
-          <div className="yellow-shape" />
-          
-          <div 
-            className="about-photo"
-            style={{ 
-              backgroundImage: 'linear-gradient(rgba(0,0,0,.05), rgba(0,0,0,.05)), url("/images/travail.png")',
-              backgroundSize: 'cover',
-              backgroundPosition: 'center 15%'
-            }}
-          >
-            <div className="photo-overlay">
-              <HardHat size={28} />
-              <span>WB MINING SERVICES</span>
+          <div className="hero-metrics" aria-label="Indicateurs clés">
+            <div className="metric-box">
+              <strong>12</strong>
+              <span>Domaines d'intervention</span>
+            </div>
+            <div className="metric-sep" />
+            <div className="metric-box">
+              <strong>7</strong>
+              <span>Secteurs accompagnés</span>
+            </div>
+            <div className="metric-sep" />
+            <div className="metric-box">
+              <strong>100%</strong>
+              <span>Engagement qualité & sécurité</span>
             </div>
           </div>
         </div>
-
-        <div className="about-content">
-          <div className="eyebrow dark">À PROPOS DE NOUS</div>
-          <h2>WB MINING SERVICES <span>SARL</span></h2>
-          <h3>Une expertise au service de vos ambitions</h3>
-          <p>
-            WB MINING SERVICES SARL est une entreprise congolaise multiservices qui accompagne
-            les entreprises minières, industrielles et commerciales, les institutions,
-            les organisations, les entrepreneurs et les particuliers. Nous proposons des
-            solutions fiables, réactives et adaptées aux réalités de chaque projet.
-          </p>
-          <Link href="/a-propos" className="primary-btn">
-            Découvrir notre entreprise <ArrowRight size={16} />
-          </Link>
-        </div>
-
-        <div className="stats">
-          <Stat icon={<Users />} value="+10" label="Années d'expérience" />
-          <Stat icon={<span className="diamond">◆</span>} value="+50" label="Projets réalisés" />
-          <Stat icon={<Handshake />} value="+20" label="Partenaires de confiance" />
-          <Stat icon={<Globe2 />} value="Présence" label="RDC & International" />
-        </div>
       </section>
 
-      {/* SERVICES */}
-      <section className="services section" id="services">
-        <div className="section-heading">
-          <div>
-            <div className="eyebrow dark">NOS SERVICES</div>
-            <h2>Des solutions complètes pour tous vos projets</h2>
-            <p>Nous proposons une gamme complète de services adaptés à vos besoins spécifiques.</p>
+      {/* QUI SOMMES-NOUS */}
+      <section className="content-section" id="qui-sommes-nous">
+        <div className="container about-layout">
+          <div className="about-photo-wrap">
+            <div className="about-photo-box">
+              <img
+                src="/images/travail.jpg"
+                alt="Équipe sur site industriel et minier équipée d'un casque, de lunettes et d'un gilet haute visibilité"
+                className="about-photo"
+              />
+            </div>
+            <div className="about-badge">
+              <strong>Interlocuteur unique</strong>
+              <span>Prestations techniques, logistiques & générales</span>
+            </div>
           </div>
-          <Link href="/services" className="small-btn">
-            Voir tous nos services <ArrowRight size={14} />
-          </Link>
-        </div>
 
-        <div className="service-grid" aria-label="Galerie défilante de nos services">
-          <ServiceCard icon={<HardHat />} title="Façonnage de briques à bloc ciments" image="/images/faconage.jpeg" text="Accompagnement des opérations et besoins des sites miniers." />
-          <ServiceCard icon={<Wrench />} title="Construction et génie civil" image="/images/construction.jpeg" text="Maintenance, fournitures d'équipements et support technique." />
-          <ServiceCard icon={<Truck />} title="Nettoyage industriel, commercial et domestique" image="/images/netoyage.jpeg" text="Fourniture de biens, matériels et matériaux adaptés." />
-          <ServiceCard icon={<Factory />} title="Sécurité électrique et solutions techniques" image="/images/fince.jpeg" text="Accompagnement de projets et solutions de construction." />
-          <ServiceCard icon={<Truck />} title="Recrutement et placement des mains-d'oeuvres spécialisées" image="/images/recrutement.jpeg" text="Acheminement organisé des équipements et marchandises." />
-          <ServiceCard icon={<Leaf />} title="Agriculture et élevage" image="/images/agricuture.jpeg" text="Des réponses adaptées aux besoins opérationnels et durables." />
-          <ServiceCard icon={<Leaf />} title="Restauration et hébergement du personnel" image="/images/restauration.jpeg" text="Des réponses adaptées aux besoins opérationnels et durables." />
-          <ServiceCard icon={<Leaf />} title="Maintenance industrielle" image="/images/constru indi.jpeg" text="Des réponses adaptées aux besoins opérationnels et durables." />
-          <ServiceCard icon={<Leaf />} title="Activité de courtage, de commission et d'intermédiation commerciale" image="/images/activitecourtage.jpeg" text="Des réponses adaptées aux besoins opérationnels et durables." />
-          <ServiceCard icon={<Leaf />} title="Transport et logistique" image="/images/logistique.jpeg" text="Des réponses adaptées aux besoins opérationnels et durables." />
-        </div>
-        <p className="scroll-hint"><ArrowRight size={14} /> Faites défiler pour découvrir tous nos services</p>
-      </section>
-
-      {/* SECTORS */}
-      <section className="sectors" id="secteurs">
-        <div className="sectors-inner">
-          <div className="sector-intro">
-            <div className="eyebrow">NOS SECTEURS D&apos;INTERVENTION</div>
-            <h2>Nous intervenons dans <span>plusieurs secteurs</span></h2>
+          <div className="about-text">
+            <span className="eyebrow dark">WB MINING SERVICES SARL</span>
+            <h2>Qui sommes-nous ?</h2>
             <p>
-              Nous servons des entreprises minières, industrielles, commerciales,
-              des institutions et des partenaires internationaux avec excellence.
+              WB MINING SERVICES SARL est une entreprise congolaise multiservices qui centralise
+              des prestations techniques, logistiques, commerciales et générales au sein d'un
+              interlocuteur unique. Elle répond aux besoins quotidiens et aux projets structurants
+              des acteurs économiques, institutionnels, associatifs et particuliers.
             </p>
-            <Link href="/secteurs" className="primary-btn">
-              En savoir plus <ArrowRight size={16} />
+            <ul className="about-points">
+              <li>
+                <CheckCircle2 size={18} />
+                <span>Équipes opérationnelles qualifiées et équipées selon les normes de sécurité</span>
+              </li>
+              <li>
+                <CheckCircle2 size={18} />
+                <span>Solutions flexibles pour missions ponctuelles ou contrats de longue durée</span>
+              </li>
+              <li>
+                <CheckCircle2 size={18} />
+                <span>Ancrage local en RDC et maîtrise des exigences de terrain</span>
+              </li>
+            </ul>
+            <Link href="/about" className="secondary-link">
+              En savoir plus sur l'entreprise
             </Link>
           </div>
+        </div>
+      </section>
 
-          <div className="sector-cards">
-            <Sector title="Mines" icon={<HardHat />} image="/images/mines.jpg" />
-            <Sector title="Industrie" icon={<Factory />} image="/images/industrie.jpg" />
-            <Sector title="Commerce" icon={<Truck />} image="/images/commerce.jpg" />
-            <Sector title="Institutionnels" icon={<Factory />} image="/images/institutionnels.jpg" />
-            <Sector title="International" icon={<Globe2 />} image="/images/international.jpg" />
+      {/* NOS 12 DOMAINES D'INTERVENTION */}
+      <section className="content-section muted" id="domaines-intervention">
+        <div className="container">
+          <div className="section-heading">
+            <span className="eyebrow dark">NOS SERVICES</span>
+            <h2>Nos domaines d'intervention</h2>
+            <p>
+              Les 12 services de WB MINING SERVICES SARL, présentés sous forme de cartes illustrées
+              renvoyant vers leurs descriptions détaillées.
+            </p>
+          </div>
+
+          <div className="service-grid" aria-label="Galerie de nos 12 services">
+            {domainCards.map((item) => {
+              const IconComponent = item.icon;
+              return (
+                <Link key={item.num} href={item.href} className="domain-card">
+                  <div className="domain-thumb">
+                    <img src={item.image} alt={item.title} className="domain-img" />
+                    <span className="domain-badge">{item.num}</span>
+                    <span className="domain-icon" aria-hidden="true">
+                      <IconComponent size={18} />
+                    </span>
+                  </div>
+                  <div className="domain-body">
+                    <h3>{item.title}</h3>
+                    <p>{item.desc}</p>
+                    <span className="card-cta">
+                      Voir la description <ArrowUpRight size={15} />
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+
+          <div className="section-action-center">
+            <Link href="/services" className="primary-btn">
+              Découvrir nos services
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* WHY WB */}
-      <section className="why-section section">
-        <div className="section-heading">
+      {/* SECTEURS ACCOMPAGNÉS */}
+      <section className="content-section" id="secteurs-accompagnes">
+        <div className="container">
+          <div className="section-heading">
+            <span className="eyebrow dark">NOS SECTEURS</span>
+            <h2>Secteurs accompagnés</h2>
+            <p>
+              Des interventions adaptées aux réalités des mines, de l'industrie, du commerce, des
+              institutions, des organisations, de l'entrepreneuriat et des particuliers.
+            </p>
+          </div>
+          <div className="sectors-grid">
+            {sectors.map((sector) => (
+              <div key={sector.name} className="sector-card">
+                <strong>{sector.name}</strong>
+                <span>{sector.detail}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* NOTRE ENGAGEMENT */}
+      <section className="engagement-section" id="engagement">
+        <div className="container">
+          <div className="section-heading light">
+            <span className="eyebrow">NOTRE ENGAGEMENT</span>
+            <h2>Notre engagement</h2>
+            <p>
+              Qualité, sécurité, fiabilité, respect des délais et création de valeur durable au
+              cœur de chaque mission.
+            </p>
+          </div>
+
+          <div className="engagement-grid">
+            {engagements.map((item, idx) => (
+              <div key={item.title} className="engagement-card">
+                <span className="engagement-num">0{idx + 1}</span>
+                <h3>{item.title}</h3>
+                <p>{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* NOS RÉALISATIONS */}
+      <section className="content-section" id="realisations">
+        <div className="container">
+          <div className="section-heading">
+            <span className="eyebrow dark">NOS RÉALISATIONS</span>
+            <h2>Nos réalisations</h2>
+            <p>Aperçu de projets, interventions et références vérifiables sur le terrain.</p>
+          </div>
+
+          <div className="cards-three">
+            {realisations.map((proj) => (
+              <article key={proj.title} className="info-card">
+                <div className="card-media">
+                  <img src={proj.image} alt={proj.title} className="card-img" />
+                </div>
+                <div className="card-content">
+                  <span className="meta-tag">
+                    <MapPin size={13} /> {proj.zone}
+                  </span>
+                  <h3>{proj.title}</h3>
+                  <p>{proj.detail}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="section-action-center">
+            <Link href="/projects" className="secondary-link">
+              Découvrir nos réalisations
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ACTUALITÉS */}
+      <section className="content-section muted" id="actualites">
+        <div className="container">
+          <div className="section-heading">
+            <span className="eyebrow dark">ACTUALITÉS</span>
+            <h2>Actualités</h2>
+            <p>Informations sur les activités, annonces et opportunités de l'entreprise.</p>
+          </div>
+
+          <div className="cards-three">
+            {actualites.map((post) => (
+              <article key={post.title} className="news-item">
+                <div className="news-top">
+                  <span className="news-pill">{post.tag}</span>
+                  <span className="meta-date">{post.date}</span>
+                </div>
+                <h3>{post.title}</h3>
+                <p>{post.summary}</p>
+                <Link href={post.href} className="card-cta">
+                  Lire l'actualité <ArrowUpRight size={15} />
+                </Link>
+              </article>
+            ))}
+          </div>
+
+          <div className="section-action-center">
+            <Link href="/news" className="secondary-link">
+              Voir les actualités
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* BANNIÈRE CTA + FOOTER */}
+      <section className="cta-strip">
+        <div className="container cta-strip-inner">
           <div>
-            <div className="eyebrow dark">POURQUOI WB MINING SERVICES SARL ?</div>
-            <h2>Un partenaire engagé à vos côtés</h2>
-            <p>Une approche axée sur la fiabilité, la réactivité et l’adaptation à vos besoins.</p>
+            <span className="eyebrow">UN BESOIN OPÉRATIONNEL ?</span>
+            <h2>Parlons de votre projet ou chiffrez votre demande</h2>
           </div>
-        </div>
-        <div className="why-grid">
-          <div className="why-card"><ShieldCheck /><h3>Fiabilité</h3><p>Des prestations pensées pour répondre à vos exigences et à vos objectifs.</p></div>
-          <div className="why-card"><Users /><h3>Approche multiservices</h3><p>Un interlocuteur pour des besoins variés dans les secteurs professionnels et privés.</p></div>
-          <div className="why-card"><Handshake /><h3>Partenariat</h3><p>Une collaboration fondée sur l’écoute, la clarté et le suivi des demandes.</p></div>
-          <div className="why-card"><ClipboardList /><h3>Méthode structurée</h3><p>Comprendre le besoin, étudier les options et proposer une réponse adaptée.</p></div>
-        </div>
-      </section>
-
-      {/* MÉTHODE */}
-      <section className="method-section">
-        <div className="method-inner">
-          <div>
-            <div className="eyebrow">NOTRE MÉTHODE D’INTERVENTION</div>
-            <h2>De votre besoin à une solution adaptée</h2>
-          </div>
-          <div className="method-steps">
-            <div><span>01</span><strong>Écoute</strong><p>Nous prenons connaissance de votre besoin et de vos contraintes.</p></div>
-            <div><span>02</span><strong>Étude</strong><p>Nous analysons la demande et les solutions envisageables.</p></div>
-            <div><span>03</span><strong>Proposition</strong><p>Nous revenons vers vous avec une réponse adaptée à votre projet.</p></div>
+          <div className="hero-actions">
+            <Link href="/contact?type=devis" className="primary-btn">
+              Demander un devis
+            </Link>
+            <Link href="/contact" className="outline-btn">
+              Parler à notre équipe
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* DEMANDE DE DEVIS EN FIN DE PARCOURS */}
-      <section className="quote-section" id="devis">
-        <div className="quote-section-intro">
-          <div className="eyebrow dark">PARLONS DE VOTRE PROJET</div>
-          <h2>Vous avez un besoin ? Étudions-le ensemble.</h2>
-          <p>Parlez-nous de votre projet. Notre équipe vous reviendra dans un bref délai.</p>
-        </div>
-        <QuoteForm />
-      </section>
-
-      {/* CONTACT CTA */}
-      <section className="contact-cta" id="contact">
-        <div>
-          <div className="eyebrow dark">UN PROJET ?</div>
-          <h2>Parlons de votre prochain projet</h2>
-          <p>Notre équipe est disponible pour étudier vos besoins et vous proposer une solution personnalisée.</p>
-        </div>
-        <Link href="/contact" className="primary-btn">
-          Nous contacter <ArrowRight size={16} />
-        </Link>
-      </section>
-
-      {/* FOOTER */}
       <footer className="footer">
-        <div>© {new Date().getFullYear()} WB MINING SERVICES SARL. Tous droits réservés.</div>
-        <div>Kolwezi, République Démocratique du Congo</div>
+        <div className="container footer-inner">
+          <div className="footer-brand">
+            <Image
+              src="/logo/wb-mining-services.jpeg"
+              alt="WB Mining Services SARL"
+              width={170}
+              height={58}
+              className="footer-logo"
+            />
+            <p>
+              Entreprise congolaise multiservices — Qualité, réactivité, fiabilité et excellence
+              opérationnelle.
+            </p>
+          </div>
+          <div className="footer-links">
+            {navLinks.map((item) => (
+              <Link key={item.name} href={item.href}>
+                {item.name}
+              </Link>
+            ))}
+            <Link href="/contact">Contact</Link>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <div className="container">
+            © {new Date().getFullYear()} WB MINING SERVICES SARL. Tous droits réservés.
+          </div>
+        </div>
       </footer>
 
-      <style jsx global>{`
+      <style>{`
         * { box-sizing: border-box; }
         html { scroll-behavior: smooth; }
-        body { margin: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #071b35; background: #fff; line-height: 1.5; }
-        a { color: inherit; text-decoration: none; transition: all 0.2s ease; }
-        button { font: inherit; cursor: pointer; }
-
-        .wb-page { overflow-x: hidden; position: relative; }
-        
-        /* TOPBAR */
-        .topbar { height: 36px; background: #071b35; color: white; font-size: 12px; }
-        .topbar-inner { max-width: 1240px; height: 100%; margin: auto; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; }
-        .contact-mini, .social-mini { display: flex; align-items: center; gap: 20px; }
-        .contact-mini span, .social-mini span { display: flex; align-items: center; gap: 6px; }
-        .contact-mini svg { color: #facc15; }
-        .social-mini { gap: 15px; font-weight: 700; }
-        .social-mini .youtube { background: #facc15; color: #071b35; padding: 2px 6px; border-radius: 4px; font-size: 9px; }
-        .social-mini .flag { font-size: 14px; }
+        body {
+          margin: 0;
+          font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+          color: #071b35;
+          background: #fff;
+          line-height: 1.6;
+        }
+        a { color: inherit; text-decoration: none; }
+        img { display: block; max-width: 100%; }
+        .wb-page { min-height: 100vh; overflow-x: hidden; }
+        .container { max-width: 1240px; margin: 0 auto; }
 
         /* NAVBAR */
-        .navbar { height: 80px; background: #fff; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
-        .nav-inner { max-width: 1240px; height: 100%; margin: auto; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; gap: 30px; }
-        .brand { display: flex; align-items: center; height: 100%; }
-        .logo { max-height: 62px; width: auto; object-fit: contain; }
-
-        .nav-links { display: flex; align-items: center; justify-content: center; gap: 28px; flex: 1; height: 100%; }
-        .nav-links a { height: 100%; display: flex; align-items: center; font-size: 14px; font-weight: 600; color: #334155; position: relative; }
-        .nav-links a:hover, .nav-links a.active { color: #071b35; font-weight: 700; }
-        .nav-links a.active::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: #facc15; border-radius: 3px 3px 0 0; }
-        
-        .quote-btn, .primary-btn, .small-btn { background: #facc15; color: #071b35; border-radius: 8px; padding: 12px 22px; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; transition: transform 0.2s, background-color 0.2s; }
-        .quote-btn:hover, .primary-btn:hover, .small-btn:hover { background: #eab308; transform: translateY(-1px); }
-        .quote-btn { white-space: nowrap; }
-
-        .mobile-menu-btn { display: none; background: none; border: 0; color: #071b35; padding: 6px; }
-
-        /* MENU MOBILE DROITE (DRAWER) */
-        .mobile-overlay {
-          position: fixed;
-          inset: 0;
-          background: rgba(7, 27, 53, 0.6);
-          backdrop-filter: blur(4px);
-          z-index: 998;
-          opacity: 0;
-          pointer-events: none;
-          transition: opacity 0.3s ease;
-        }
-        .mobile-overlay.open {
-          opacity: 1;
-          pointer-events: auto;
-        }
-
-        .mobile-drawer {
-          position: fixed;
+        .navbar {
+          height: 82px;
+          background: #fff;
+          position: sticky;
           top: 0;
-          right: -100%;
-          width: 82%;
-          max-width: 320px;
-          height: 100vh;
-          background: #071b35;
-          color: white;
-          z-index: 999;
-          display: flex;
-          flex-direction: column;
-          justify-content: space-between;
-          padding: 24px;
-          transition: right 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-          box-shadow: -10px 0 30px rgba(0,0,0,0.3);
+          z-index: 30;
+          box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
         }
-        .mobile-drawer.open {
-          right: 0;
-        }
-
-        .mobile-drawer-header {
+        .nav-inner {
+          max-width: 1240px;
+          height: 100%;
+          margin: auto;
+          padding: 0 24px;
           display: flex;
           align-items: center;
           justify-content: space-between;
-          padding-bottom: 20px;
-          border-bottom: 1px solid rgba(255,255,255,0.1);
+          gap: 24px;
         }
-        .mobile-drawer-title {
-          font-weight: 800;
+        .brand { display: flex; align-items: center; flex-shrink: 0; }
+        .logo { width: auto; max-height: 60px; object-fit: contain; }
+        .nav-links { display: flex; align-items: center; gap: 26px; height: 100%; }
+        .nav-links a {
+          display: flex;
+          align-items: center;
+          height: 100%;
+          color: #334155;
           font-size: 14px;
-          letter-spacing: 0.5px;
-          color: #facc15;
-        }
-        .mobile-close-btn {
-          background: none;
-          border: none;
-          color: #fff;
-          padding: 4px;
-          display: flex;
-          align-items: center;
-        }
-
-        .mobile-nav-links {
-          display: flex;
-          flex-direction: column;
-          gap: 16px;
-          margin: 30px 0;
-        }
-        .mobile-nav-links a {
-          font-size: 16px;
           font-weight: 600;
-          color: #cbd5e1;
-          padding: 8px 0;
-          border-bottom: 1px solid rgba(255,255,255,0.05);
-          transition: color 0.2s, padding-left 0.2s;
+          border-bottom: 3px solid transparent;
+          transition: color 0.2s ease;
         }
-        .mobile-nav-links a.active, .mobile-nav-links a:hover {
-          color: #facc15;
-          padding-left: 6px;
+        .nav-links a:hover, .nav-links a.active {
+          color: #071b35;
+          border-bottom-color: #facc15;
         }
-
-        .mobile-drawer-footer {
-          display: flex;
-          flex-direction: column;
-          gap: 20px;
-        }
-        .full-width {
-          width: 100%;
-        }
-        .mobile-contact-info {
-          font-size: 12px;
-          color: #94a3b8;
-          display: flex;
-          flex-direction: column;
-          gap: 8px;
-        }
-        .mobile-contact-info p {
-          margin: 0;
-          display: flex;
+        .nav-devis-btn {
+          display: inline-flex;
           align-items: center;
-          gap: 8px;
+          justify-content: center;
+          padding: 10px 16px;
+          background: #071b35;
+          color: #fff;
+          font-size: 13px;
+          font-weight: 700;
+          border-radius: 6px;
+          transition: 0.2s ease;
         }
+        .nav-devis-btn:hover { background: #facc15; color: #071b35; }
 
         /* HERO */
         .hero {
+          min-height: 590px;
           position: relative;
+          display: flex;
+          align-items: center;
           color: white;
-          background-color: #021731;
-          background-image:
-            linear-gradient(90deg, rgba(2,23,49,.95) 0%, rgba(2,23,49,.85) 45%, rgba(2,23,49,.4) 70%, rgba(2,23,49,.85) 100%),
-            url("/images/engin.png");
-          background-repeat: no-repeat;
-          background-position: center;
-          background-size: cover;
+          background: #071b35 url("/images/travail.png") center/cover no-repeat;
         }
-        .hero-inner { max-width: 1240px; margin: auto; padding: 100px 20px 110px; display: flex; justify-content: space-between; align-items: center; gap: 40px; min-height: 490px; }
-        .hero-copy { max-width: 680px; }
-        .eyebrow { color: #facc15; font-size: 12px; font-weight: 800; letter-spacing: 1.2px; margin-bottom: 12px; text-transform: uppercase; }
-        .hero h1 { font-size: 42px; line-height: 1.15; margin: 0 0 16px; font-weight: 800; letter-spacing: -.5px; }
-        .hero h1 span { color: #facc15; }
-        .hero p { font-size: 15px; line-height: 1.6; color: #cbd5e1; margin: 0 0 28px; max-width: 580px; }
-        .hero-actions { display: flex; gap: 16px; align-items: center; }
-        .outline-btn { border: 2px solid #facc15; color: #facc15; border-radius: 8px; padding: 10px 22px; font-size: 13px; font-weight: 700; transition: all 0.2s; }
-        .outline-btn:hover { background: rgba(250, 204, 21, 0.1); }
-
-        /* FORMULAIRE HERO */
-        .quote-form { width: 100%; max-width: 480px; background: #071b35; border: 2px solid #facc15; border-radius: 12px; padding: 22px; box-shadow: 0 20px 35px rgba(0,0,0,.3); flex-shrink: 0; }
-        .quote-title { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; }
-        .quote-title svg { color: #facc15; flex-shrink: 0; }
-        .quote-title h3 { margin: 0; font-size: 18px; color: #fff; font-weight: 700; }
-        .quote-title p { margin: 2px 0 0; font-size: 11px; color: #94a3b8; }
-        .quote-form input, .quote-form select, .quote-form textarea { width: 100%; border: 1px solid #1e293b; outline: 0; background: #fff; color: #0f172a; border-radius: 6px; margin-bottom: 10px; padding: 10px 12px; font-size: 12px; font-weight: 500; }
-        .quote-form textarea { height: 60px; resize: none; }
-        .check { display: flex; gap: 8px; font-size: 10px; color: #94a3b8; margin: 4px 0 14px; align-items: flex-start; }
-        .check input { width: 14px; height: 14px; margin-top: 1px; accent-color: #facc15; }
-        .quote-submit { width: 100%; border: 0; background: #facc15; color: #071b35; border-radius: 6px; padding: 12px; font-size: 13px; font-weight: 800; transition: background 0.2s; }
-        .quote-submit:hover { background: #eab308; }
-
-        /* TRUST STRIP */
-        .trust-strip { background: #031c3d; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid rgba(255,255,255,0.08); }
-        .trust-item { display: flex; align-items: center; gap: 16px; padding: 22px 30px; border-right: 1px solid rgba(250,204,21,.2); justify-content: center; }
-        .trust-item:last-child { border-right: 0; }
-        .trust-item svg { width: 32px; height: 32px; color: #facc15; flex-shrink: 0; }
-        .trust-item h4 { margin: 0 0 2px; font-size: 14px; font-weight: 700; }
-        .trust-item p { margin: 0; font-size: 11px; color: #94a3b8; line-height: 1.3; }
-
-        /* SECTION BASE */
-        .section { max-width: 1240px; margin: auto; padding: 70px 20px; }
-        
-        /* ABOUT */
-        .about { display: grid; grid-template-columns: 360px 1fr 240px; gap: 40px; align-items: center; }
-        .about-image { height: 320px; position: relative; }
-        .yellow-shape { position: absolute; left: -10px; top: 12px; width: 30px; height: 90%; background: #facc15; border-radius: 6px; }
-        .about-photo { position: absolute; inset: 0; left: 10px; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
-        
-        .photo-overlay {
+        .hero-overlay {
           position: absolute;
-          bottom: 16px;
-          left: 16px;
-          z-index: 2;
+          inset: 0;
+          background: linear-gradient(95deg, rgba(2, 23, 49, 0.95), rgba(2, 23, 49, 0.8) 58%, rgba(2, 23, 49, 0.38));
+        }
+        .hero-inner {
+          width: 100%;
+          max-width: 1240px;
+          margin: auto;
+          padding: 84px 24px 70px;
+          position: relative;
+          z-index: 1;
+        }
+        .hero-copy { max-width: 760px; }
+        .eyebrow {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          color: #facc15;
+          font-size: 12px;
+          font-weight: 800;
+          letter-spacing: 1.4px;
+          margin-bottom: 16px;
+          text-transform: uppercase;
+        }
+        .eyebrow-dot {
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          background: #facc15;
+        }
+        .hero h1 {
+          max-width: 760px;
+          margin: 0 0 22px;
+          font-size: clamp(34px, 5vw, 54px);
+          line-height: 1.12;
+          letter-spacing: -0.8px;
+        }
+        .hero p {
+          max-width: 720px;
+          margin: 0 0 30px;
+          color: #e2e8f0;
+          font-size: 16px;
+          line-height: 1.8;
+        }
+        .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
+        .primary-btn, .outline-btn {
+          display: inline-flex;
+          justify-content: center;
+          align-items: center;
+          min-height: 46px;
+          padding: 11px 22px;
+          border-radius: 7px;
+          font-size: 14px;
+          font-weight: 750;
+          transition: 0.2s ease;
+        }
+        .primary-btn { background: #facc15; color: #071b35; }
+        .primary-btn:hover { background: #eab308; transform: translateY(-2px); }
+        .outline-btn { border: 2px solid #facc15; color: #facc15; }
+        .outline-btn:hover { background: rgba(250, 204, 21, 0.14); }
+        .text-btn {
+          color: white;
+          font-size: 14px;
+          font-weight: 700;
+          text-decoration: underline;
+          text-underline-offset: 5px;
+        }
+        .text-btn:hover { color: #facc15; }
+
+        .hero-metrics {
+          margin-top: 48px;
+          padding: 18px 24px;
+          display: inline-flex;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 24px;
+          background: rgba(255, 255, 255, 0.08);
+          border: 1px solid rgba(255, 255, 255, 0.16);
+          border-radius: 10px;
+          backdrop-filter: blur(8px);
+        }
+        .metric-box { display: flex; flex-direction: column; }
+        .metric-box strong { color: #facc15; font-size: 22px; line-height: 1.1; }
+        .metric-box span { color: #cbd5e1; font-size: 12.5px; margin-top: 3px; }
+        .metric-sep { width: 1px; height: 32px; background: rgba(255, 255, 255, 0.2); }
+
+        /* SECTIONS */
+        .content-section { padding: 80px 24px; }
+        .content-section.muted { background: #f8fafc; }
+        .section-heading { max-width: 900px; margin: 0 auto 44px; text-align: center; }
+        .eyebrow.dark { color: #b77905; margin-bottom: 8px; }
+        .section-heading h2 { margin: 0 0 12px; font-size: clamp(25px, 3vw, 34px); line-height: 1.2; }
+        .section-heading p { margin: 0 auto; max-width: 820px; color: #475569; font-size: 16px; }
+        .section-heading.light h2 { color: #fff; }
+        .section-heading.light p { color: #cbd5e1; }
+        .section-action-center { text-align: center; margin-top: 36px; }
+
+        /* QUI SOMMES-NOUS */
+        .about-layout {
+          display: grid;
+          grid-template-columns: 1fr 1.15fr;
+          gap: 48px;
+          align-items: center;
+        }
+        .about-photo-wrap { position: relative; }
+        .about-photo-box {
+          border-radius: 12px;
+          overflow: hidden;
+          background: #071b35;
+          aspect-ratio: 4 / 3;
+          box-shadow: 0 18px 36px rgba(7, 27, 53, 0.12);
+        }
+        .about-photo { width: 100%; height: 100%; object-fit: cover; }
+        .about-badge {
+          position: absolute;
+          bottom: -16px;
+          right: -12px;
+          background: #071b35;
+          color: #fff;
+          padding: 14px 18px;
+          border-radius: 8px;
+          border-left: 4px solid #facc15;
+          box-shadow: 0 10px 24px rgba(7, 27, 53, 0.2);
+        }
+        .about-badge strong { display: block; color: #facc15; font-size: 14px; }
+        .about-badge span { display: block; color: #e2e8f0; font-size: 12px; }
+        .about-text h2 { margin: 0 0 14px; font-size: clamp(25px, 3vw, 34px); line-height: 1.2; }
+        .about-text p { margin: 0 0 18px; color: #334155; font-size: 16px; }
+        .about-points {
+          list-style: none;
+          padding: 0;
+          margin: 0 0 8px;
+          display: grid;
+          gap: 10px;
+        }
+        .about-points li {
           display: flex;
           align-items: center;
           gap: 10px;
-          background-color: rgba(255, 255, 255, 0.95);
-          padding: 10px 16px;
-          border-radius: 8px;
-          box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+          font-size: 14.5px;
+          font-weight: 600;
           color: #071b35;
         }
-        .photo-overlay svg { color: #d97706; }
-        .photo-overlay span { font-weight: 800; font-size: 12px; letter-spacing: 0.3px; }
+        .about-points li svg { color: #b77905; flex-shrink: 0; }
 
-        .about-content { border-right: 1px solid #e2e8f0; padding-right: 30px; }
-        .eyebrow.dark { color: #d97706; font-size: 11px; }
-        .about h2 { font-size: 28px; margin: 4px 0 2px; font-weight: 800; }
-        .about h2 span { color: #d97706; }
-        .about h3 { font-size: 16px; color: #475569; margin: 0 0 16px; font-weight: 600; }
-        .about-content p { font-size: 13px; line-height: 1.6; color: #334155; margin: 0 0 20px; }
-        
-        .stats { display: flex; flex-direction: column; gap: 20px; }
-        .stat { display: flex; align-items: center; gap: 14px; }
-        .stat svg { width: 32px; height: 32px; color: #d97706; flex-shrink: 0; }
-        .stat .diamond { color: #d97706; font-size: 24px; width: 32px; text-align: center; display: inline-block; }
-        .stat strong { display: block; font-size: 18px; font-weight: 800; color: #071b35; }
-        .stat span:last-child { display: block; font-size: 11px; color: #64748b; }
+        /* GRILLE DES 12 SERVICES */
+        .service-grid {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 20px;
+        }
+        .domain-card {
+          background: #fff;
+          border: 1px solid #e2e8f0;
+          border-radius: 10px;
+          overflow: hidden;
+          display: flex;
+          flex-direction: column;
+          transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .domain-card:hover {
+          transform: translateY(-4px);
+          border-color: #cbd5e1;
+          box-shadow: 0 14px 28px rgba(7, 27, 53, 0.09);
+        }
+        .domain-thumb {
+          position: relative;
+          aspect-ratio: 16 / 10;
+          background: #071b35;
+          overflow: hidden;
+        }
+        .domain-img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          transition: transform 0.35s ease;
+        }
+        .domain-card:hover .domain-img { transform: scale(1.04); }
+        .domain-badge {
+          position: absolute;
+          top: 10px;
+          left: 10px;
+          background: #facc15;
+          color: #071b35;
+          font-size: 12px;
+          font-weight: 800;
+          padding: 3px 8px;
+          border-radius: 4px;
+        }
+        .domain-icon {
+          position: absolute;
+          bottom: 10px;
+          right: 10px;
+          width: 34px;
+          height: 34px;
+          border-radius: 7px;
+          background: rgba(7, 27, 53, 0.9);
+          color: #facc15;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .domain-body { padding: 18px; display: flex; flex-direction: column; flex-grow: 1; }
+        .domain-body h3 { margin: 0 0 8px; font-size: 16px; line-height: 1.32; color: #071b35; }
+        .domain-body p { margin: 0 0 14px; font-size: 13.5px; color: #475569; flex-grow: 1; }
+        .card-cta {
+          display: inline-flex;
+          align-items: center;
+          gap: 4px;
+          font-size: 13px;
+          font-weight: 750;
+          color: #8a5b00;
+        }
 
-        /* SERVICES */
-        .services { max-width: none; background: #f8fafc; padding: 70px max(20px, calc((100% - 1240px)/2)); border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; }
-        .section-heading { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 30px; }
-        .section-heading h2 { margin: 4px 0 6px; font-size: 26px; font-weight: 800; }
-        .section-heading p { margin: 0; font-size: 13px; color: #64748b; }
-        
-        .service-grid { display: flex; gap: 18px; overflow-x: auto; padding: 4px 2px 18px; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: #facc15 #e2e8f0; }
-        .service-grid::-webkit-scrollbar { height: 8px; }
-        .service-grid::-webkit-scrollbar-track { background: #e2e8f0; border-radius: 20px; }
-        .service-grid::-webkit-scrollbar-thumb { background: #facc15; border-radius: 20px; }
-        .scroll-hint { display: flex; align-items: center; gap: 8px; justify-content: flex-end; color: #64748b; font-size: 12px; margin: 8px 2px 0; }
-        .service-card { background: white; border-radius: 10px; padding: 0 0 22px; box-shadow: 0 4px 12px rgba(0,0,0,.03); border: 1px solid #e2e8f0; transition: transform 0.2s; position: relative; flex: 0 0 280px; overflow: hidden; scroll-snap-align: start; }
-        .service-photo { height: 155px; background-size: cover; background-position: center; position: relative; }
-        .service-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(7,27,53,.55)); }
-        .service-card-content { padding: 18px 20px 0; }
-        .service-card-content > svg { width: 30px; height: 30px; color: #d97706; margin-bottom: 10px; }
-        .service-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,.06); }
-        .service-card svg { width: 36px; height: 36px; color: #d97706; margin-bottom: 12px; }
-        .service-card h4 { font-size: 15px; margin: 0 0 8px; font-weight: 700; color: #0f172a; }
-        .service-card p { margin: 0; font-size: 12px; line-height: 1.5; color: #475569; }
+        /* SECTEURS */
+        .sectors-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+          gap: 14px;
+        }
+        .sector-card {
+          background: #071b35;
+          color: #fff;
+          padding: 18px 20px;
+          border-radius: 8px;
+          border-bottom: 3px solid #facc15;
+          display: flex;
+          flex-direction: column;
+          gap: 4px;
+        }
+        .sector-card strong { font-size: 16px; color: #fff; }
+        .sector-card span { font-size: 13px; color: #cbd5e1; }
 
-        /* SECTORS */
-        .sectors { color: white; background: linear-gradient(90deg, rgba(2,25,55,.95), rgba(2,25,55,.85)), url("https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=2200&q=85") center/cover; padding: 70px 0; }
-        .sectors-inner { max-width: 1240px; margin: auto; padding: 0 20px; display: grid; grid-template-columns: 360px 1fr; gap: 40px; }
-        .sector-intro h2 { font-size: 26px; margin: 6px 0 12px; font-weight: 800; }
-        .sector-intro h2 span { color: #facc15; }
-        .sector-intro p { font-size: 13px; line-height: 1.6; color: #cbd5e1; margin: 0 0 24px; }
-        
-        .sector-cards { display: flex; gap: 12px; overflow-x: auto; padding: 4px 2px 14px; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: #facc15 rgba(255,255,255,.15); }
-        .sector-cards .sector-card { flex: 0 0 170px; scroll-snap-align: start; }
-        .sector-card { height: 160px; border-radius: 8px; overflow: hidden; position: relative; background-size: cover; background-position: center; display: flex; align-items: flex-end; transition: transform 0.2s; }
-        .sector-card:hover { transform: scale(1.02); }
-        .sector-card::before { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 30%, rgba(0,0,0,.85)); }
-        .sector-label { position: relative; z-index: 1; padding: 12px 10px; display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; }
-        .sector-label svg { color: #facc15; width: 18px; height: 18px; flex-shrink: 0; }
+        /* ENGAGEMENT */
+        .engagement-section {
+          background: #071b35;
+          color: #fff;
+          padding: 80px 24px;
+        }
+        .engagement-grid {
+          display: grid;
+          grid-template-columns: repeat(5, 1fr);
+          gap: 16px;
+        }
+        .engagement-card {
+          background: rgba(255, 255, 255, 0.05);
+          border: 1px solid rgba(255, 255, 255, 0.12);
+          border-top: 3px solid #facc15;
+          border-radius: 8px;
+          padding: 22px 20px;
+        }
+        .engagement-num { font-size: 14px; font-weight: 800; color: #facc15; }
+        .engagement-card h3 { margin: 8px 0 8px; font-size: 17px; color: #fff; }
+        .engagement-card p { margin: 0; font-size: 13.5px; color: #cbd5e1; }
 
-        /* CONTACT CTA */
-        .contact-cta { max-width: 1240px; margin: auto; padding: 60px 20px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
-        .contact-cta h2 { margin: 4px 0 6px; font-size: 28px; font-weight: 800; }
-        .contact-cta p { margin: 0; font-size: 14px; color: #64748b; }
-        
-        .why-section { padding-top: 70px; padding-bottom: 70px; }
-        .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-        .why-card { border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px; background: #fff; }
-        .why-card svg { width: 30px; height: 30px; color: #d97706; margin-bottom: 12px; }
-        .why-card h3 { font-size: 16px; margin: 0 0 8px; }
-        .why-card p { font-size: 13px; color: #64748b; line-height: 1.6; margin: 0; }
-        .method-section { background: #071b35; color: white; padding: 60px 20px; }
-        .method-inner { max-width: 1240px; margin: auto; }
-        .method-inner h2 { margin: 0; font-size: 28px; }
-        .method-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 30px; }
-        .method-steps > div { border-top: 1px solid rgba(250,204,21,.5); padding-top: 18px; }
-        .method-steps span { display: block; color: #facc15; font-size: 24px; font-weight: 800; margin-bottom: 10px; }
-        .method-steps strong { font-size: 16px; }
-        .method-steps p { font-size: 13px; color: #cbd5e1; line-height: 1.6; }
-        .quote-section { max-width: 1080px; margin: auto; padding: 76px 20px; display: grid; grid-template-columns: 1fr 480px; gap: 48px; align-items: center; }
-        .quote-section-intro h2 { font-size: 30px; line-height: 1.2; margin: 0 0 14px; }
-        .quote-section-intro p { color: #64748b; line-height: 1.7; }
-        .quote-section .quote-form { justify-self: end; }
-        /* FOOTER */
-        .footer { background: #071b35; color: #94a3b8; display: flex; justify-content: space-between; padding: 24px max(20px, calc((100% - 1240px)/2)); font-size: 12px; border-top: 1px solid rgba(255,255,255,0.05); }
+        /* RÉALISATIONS & ACTUALITÉS */
+        .cards-three {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 24px;
+        }
+        .info-card {
+          background: #f8fafc;
+          border: 1px solid #e2e8f0;
+          border-radius: 10px;
+          overflow: hidden;
+        }
+        .card-media { aspect-ratio: 16 / 10; background: #071b35; }
+        .card-img { width: 100%; height: 100%; object-fit: cover; }
+        .card-content { padding: 20px; }
+        .meta-tag {
+          display: inline-flex;
+          align-items: center;
+          gap: 5px;
+          font-size: 12px;
+          font-weight: 750;
+          color: #8a5b00;
+          margin-bottom: 6px;
+        }
+        .card-content h3, .news-item h3 { margin: 0 0 8px; font-size: 17px; line-height: 1.35; }
+        .card-content p, .news-item p { margin: 0; font-size: 14px; color: #475569; }
+        .news-item {
+          background: #fff;
+          border: 1px solid #e2e8f0;
+          border-radius: 10px;
+          padding: 22px;
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+        }
+        .news-top {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 8px;
+        }
+        .news-pill {
+          background: #fef08a;
+          color: #071b35;
+          font-size: 11.5px;
+          font-weight: 750;
+          padding: 3px 8px;
+          border-radius: 4px;
+        }
+        .meta-date { font-size: 12px; font-weight: 600; color: #64748b; }
+        .news-item p { flex-grow: 1; margin-bottom: 10px; }
 
-        /* RESPONSIVE DESIGN */
+        .secondary-link {
+          display: inline-block;
+          margin-top: 14px;
+          color: #8a5b00;
+          font-weight: 750;
+          text-decoration: underline;
+          text-underline-offset: 4px;
+        }
+
+        /* CTA STRIP & FOOTER */
+        .cta-strip {
+          background: #0b2447;
+          color: #fff;
+          padding: 48px 24px;
+          border-top: 3px solid #facc15;
+        }
+        .cta-strip-inner {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 24px;
+          flex-wrap: wrap;
+        }
+        .cta-strip h2 { margin: 0; font-size: clamp(22px, 2.8vw, 28px); }
+        .footer { background: #041122; color: #cbd5e1; padding-top: 48px; }
+        .footer-inner {
+          padding: 0 24px 36px;
+          display: flex;
+          justify-content: space-between;
+          gap: 32px;
+          flex-wrap: wrap;
+        }
+        .footer-brand { max-width: 440px; }
+        .footer-logo { background: #fff; padding: 5px 8px; border-radius: 6px; margin-bottom: 12px; }
+        .footer-brand p { margin: 0; font-size: 14px; color: #94a3b8; }
+        .footer-links { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; }
+        .footer-links a { font-size: 14px; color: #cbd5e1; }
+        .footer-links a:hover { color: #facc15; }
+        .footer-bottom {
+          border-top: 1px solid rgba(255, 255, 255, 0.08);
+          padding: 16px 24px;
+          font-size: 13px;
+          color: #64748b;
+        }
+
+        /* RESPONSIVE */
         @media (max-width: 1024px) {
-          .about { grid-template-columns: 1fr; }
-          .about-image { height: 260px; }
-          .about-content { border-right: 0; padding-right: 0; }
-          .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-          .why-grid { grid-template-columns: repeat(2, 1fr); }
-          .quote-section { grid-template-columns: 1fr; gap: 24px; }
-          .quote-section .quote-form { justify-self: stretch; max-width: none; }
-          .sectors-inner { grid-template-columns: 1fr; }
-          .sector-cards { grid-template-columns: repeat(3, 1fr); }
+          .service-grid { grid-template-columns: repeat(2, 1fr); }
+          .engagement-grid { grid-template-columns: repeat(2, 1fr); }
+          .about-layout { grid-template-columns: 1fr; }
+          .about-badge { right: 12px; }
         }
-
-        @media (max-width: 900px) {
-          .nav-links, .quote-btn { display: none; }
-          .mobile-menu-btn { display: flex; align-items: center; justify-content: center; }
-          .hero-inner { flex-direction: column; text-align: center; padding-top: 40px; }
-          .hero-copy { max-width: 100%; }
-          .hero p { margin-left: auto; margin-right: auto; }
-          .hero-actions { justify-content: center; }
-          .quote-form { width: 100%; max-width: 400px; margin-top: 10px; }
-          .trust-strip { grid-template-columns: repeat(2, 1fr); }
-          .trust-item { border-bottom: 1px solid rgba(250,204,21,.2); }
+        @media (max-width: 850px) {
+          .navbar { height: auto; min-height: 76px; }
+          .nav-inner { padding: 10px 18px; flex-direction: column; gap: 8px; }
+          .nav-links { height: auto; width: 100%; justify-content: center; flex-wrap: wrap; gap: 8px 18px; }
+          .nav-links a { min-height: 30px; font-size: 12px; }
+          .nav-cta { display: none; }
+          .hero { min-height: 520px; }
+          .hero-inner { padding: 70px 22px; }
+          .hero p { font-size: 15px; }
+          .cards-three { grid-template-columns: 1fr; }
         }
-
-        @media (max-width: 640px) {
-          .topbar { display: none; }
-          .navbar { height: 64px; }
-          .hero h1 { font-size: 30px; }
-          .trust-strip { grid-template-columns: 1fr; }
-          .trust-item { border-right: 0; justify-content: flex-start; }
-          .service-card { flex-basis: 82vw; max-width: 320px; }
-          .why-grid { grid-template-columns: 1fr; }
-          .method-steps { grid-template-columns: 1fr; gap: 10px; }
-          .quote-section { padding: 52px 20px; }
-          .quote-section-intro h2 { font-size: 25px; }
-          .logo { max-height: 54px; max-width: 210px; }
-          .nav-inner { padding: 0 16px; gap: 12px; }
-          .sector-cards { grid-template-columns: repeat(2, 1fr); }
-          .contact-cta { flex-direction: column; text-align: center; }
-          .footer { flex-direction: column; gap: 8px; text-align: center; }
+        @media (max-width: 520px) {
+          .nav-links { gap: 4px 12px; }
+          .nav-links a { font-size: 11px; }
+          .hero { min-height: 590px; }
+          .hero-actions { align-items: stretch; flex-direction: column; }
+          .hero-actions a { width: 100%; text-align: center; }
+          .hero-metrics { flex-direction: column; align-items: flex-start; gap: 14px; }
+          .metric-sep { display: none; }
+          .content-section, .engagement-section { padding: 56px 20px; }
+          .service-grid, .engagement-grid { grid-template-columns: 1fr; }
         }
       `}</style>
     </main>
-  );
-}
-
-function QuoteForm() {
-  return (
-    <div className="quote-form">
-      <div className="quote-title">
-        <Mail size={28} />
-        <div>
-          <h3>Demander un devis</h3>
-          <p>Parlez-nous de votre projet. Notre équipe vous reviendra dans un bref délai.</p>
-        </div>
-      </div>
-      <input placeholder="Nom complet" />
-      <input type="email" placeholder="Adresse e-mail" />
-      <input placeholder="Téléphone (+243...)" />
-      <select defaultValue="">
-        <option value="" disabled>Type de demande</option>
-        <option>Mines et chantiers</option>
-        <option>Services industriels</option>
-        <option>Commerce général</option>
-        <option>D'autres services complémentaires</option>
-      </select>
-      <textarea placeholder="Décrivez succinctement votre besoin..." />
-      <label className="check">
-        <input type="checkbox" />
-        <span>J&apos;accepte le traitement de mes données personnelles conformément à la Politique de confidentialité.</span>
-      </label>
-      <button className="quote-submit">Envoyer ma demande →</button>
-    </div>
-  );
-}
-
-function TrustItem({ icon, title, text }: { icon: React.ReactNode; title: string; text: string }) {
-  return (
-    <div className="trust-item">
-      {icon}
-      <div>
-        <h4>{title}</h4>
-        <p>{text}</p>
-      </div>
-    </div>
-  );
-}
-
-function Stat({ icon, value, label }: { icon: React.ReactNode; value: string; label: string }) {
-  return (
-    <div className="stat">
-      {icon}
-      <div>
-        <strong>{value}</strong>
-        <span>{label}</span>
-      </div>
-    </div>
-  );
-}
-
-function ServiceCard({ icon, title, text, image }: { icon: React.ReactNode; title: string; text: string; image: string }) {
-  return (
-    <article className="service-card">
-      <div className="service-photo" role="img" aria-label={title} style={{ backgroundImage: `url("${image}")` }} />
-      <div className="service-card-content">
-        {icon}
-        <h4>{title}</h4>
-        <p>{text}</p>
-      </div>
-    </article>
-  );
-}
-
-function Sector({ title, icon, image }: { title: string; icon: React.ReactNode; image: string }) {
-  return (
-    <div className="sector-card" style={{ backgroundImage: `url("${image}")` }}>
-      <div className="sector-label">{icon}<span>{title}</span></div>
-    </div>
   );
 }

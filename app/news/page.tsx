@@ -1,343 +1,693 @@
-'use client';
+"use client";
 
-import React, { useState } from "react";
-import Image from "next/image";
+import { useState, useEffect } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import Image from "next/image";
 import {
   ArrowRight,
-  Calendar,
-  ChevronDown,
-  Clock,
+  Menu,
+  X,
+  Phone,
   Mail,
   MapPin,
-  Menu,
-  Phone,
-  Tag,
-  User,
-  X,
+  Calendar,
+  Compass,
+  Briefcase,
+  Megaphone,
+  Layers,
+  Users,
+  Lightbulb,
+  Handshake,
+  FolderKanban,
+  Send,
 } from "lucide-react";
+
+import "./news.css";
+
+const navLinks = [
+  { name: "Accueil", href: "/" },
+  { name: "À propos de nous", href: "/about" },
+  { name: "Nos services", href: "/services" },
+  { name: "Nos réalisations", href: "/projects" },
+  { name: "Actualités", href: "/news" },
+];
+
+export type NewsCategoryKey =
+  | "all"
+  | "annonces"
+  | "services"
+  | "evenements"
+  | "conseils"
+  | "opportunites"
+  | "projets";
+
+export interface NewsItem {
+  id: string;
+  category: Exclude<NewsCategoryKey, "all">;
+  categoryLabel: string;
+  title: string;
+  date: string;
+  excerpt: string;
+  imageSrc?: string;
+  imageAlt?: string;
+  contactLabel?: string;
+  contactHref?: string;
+}
+
+const contentCategories: {
+  key: NewsCategoryKey;
+  label: string;
+  description: string;
+  icon: typeof Megaphone;
+}[] = [
+  {
+    key: "all",
+    label: "Toutes les rubriques",
+    description: "Vue d'ensemble des publications de WB MINING SERVICES SARL.",
+    icon: Layers,
+  },
+  {
+    key: "annonces",
+    label: "Annonces et communications officielles",
+    description: "Informations institutionnelles et communications officielles de l'entreprise.",
+    icon: Megaphone,
+  },
+  {
+    key: "services",
+    label: "Nouveaux services et capacités",
+    description: "Présentation de nouveaux services ou de nouvelles capacités d'intervention.",
+    icon: Layers,
+  },
+  {
+    key: "evenements",
+    label: "Événements et rencontres sectorielles",
+    description: "Participation à des événements, rencontres professionnelles ou activités sectorielles.",
+    icon: Users,
+  },
+  {
+    key: "conseils",
+    label: "Conseils pratiques",
+    description:
+      "Maintenance, sécurité, logistique, approvisionnement ou qualité.",
+    icon: Lightbulb,
+  },
+  {
+    key: "opportunites",
+    label: "Opportunités, candidatures et recrutements",
+    description:
+      "Opportunités de partenariat, appels à candidatures ou recrutements, lorsqu'ils sont ouverts.",
+    icon: Handshake,
+  },
+  {
+    key: "projets",
+    label: "Projets et initiatives",
+    description: "Actualités concernant les projets et initiatives de l'entreprise.",
+    icon: FolderKanban,
+  },
+];
+
+/**
+ * Renseigner uniquement des actualités réelles et vérifiées.
+ * N'inclure des recrutements ou appels à candidatures que lorsqu'ils sont ouverts.
+ */
+const newsItems: NewsItem[] = [
+  {
+    id: "conseil-maintenance-securite",
+    category: "conseils",
+    categoryLabel: "Conseils pratiques",
+    title:
+      "Prévenir les arrêts imprévus : associer inspection préventive, sécurité et contrôle qualité",
+    date: "01 Décembre 2026",
+    excerpt:
+      "Une planification rigoureuse de l'entretien, du contrôle technique et du respect des consignes de sécurité limite les interruptions d'activité et sécurise la continuité des opérations sur site.",
+    imageSrc: "/images/constru indi.jpeg",
+    imageAlt: "Inspection et maintenance d'installations industrielles",
+    contactLabel: "Échanger sur vos besoins de maintenance",
+    contactHref: "/contact?type=devis&service=MAINTENANCE%20INDUSTRIELLE",
+  },
+  {
+    id: "conseil-approvisionnement-logistique",
+    category: "conseils",
+    categoryLabel: "Conseils pratiques",
+    title:
+      "Fiabiliser l'approvisionnement et la logistique : conformité, traçabilité et coordination",
+    date: "01 Décembre 2026",
+    excerpt:
+      "La vérification des spécifications techniques, la clarté des délais et le suivi coordonné des livraisons réduisent les ruptures de matériels, d'EPI et de consommables opérationnels.",
+    imageSrc: "/images/logistique.jpeg",
+    imageAlt: "Coordination logistique et approvisionnement",
+    contactLabel: "Demander un appui logistique ou approvisionnement",
+    contactHref:
+      "/contact?type=devis&service=TRANSPORT%20ET%20LOGISTIQUE",
+  },
+  {
+    id: "communication-identite-multiservices",
+    category: "annonces",
+    categoryLabel: "Annonces et communications officielles",
+    title:
+      "WB MINING SERVICES SARL : clarification entre secteurs d'activité accompagnés et 12 domaines d'intervention",
+    date: "01 Décembre 2026",
+    excerpt:
+      "Afin d'assurer une lecture claire de notre offre, nos secteurs d'activité désignent les catégories de clients accompagnés et nos 12 domaines d'intervention désignent les prestations concrètes exécutées.",
+    contactLabel: "Contacter l'équipe WB MINING SERVICES SARL",
+    contactHref: "/contact",
+  },
+];
+
+const visitorJourneySteps = [
+  {
+    step: "VI-1",
+    title: "Identifier son besoin ou son secteur",
+    desc: "Le visiteur découvre l'identité de WB MINING SERVICES SARL, ses 7 catégories de clients accompagnés et ses 12 domaines d'intervention.",
+    href: "/about",
+    cta: "Voir À propos",
+  },
+  {
+    step: "VI-2",
+    title: "Explorer les prestations et capacités",
+    desc: "Il consulte le détail des services (maintenance, fourniture, nettoyage/HSE, construction, logistique, recrutement, sécurité, blocs ciment, etc.) et les capacités d'intervention.",
+    href: "/services",
+    cta: "Voir Nos services",
+  },
+  {
+    step: "VI-3",
+    title: "Vérifier les preuves et l'approche",
+    desc: "Il examine notre méthode d'intervention en 5 étapes, nos engagements opérationnels et les références publiables autorisées.",
+    href: "/projects",
+    cta: "Voir Nos réalisations",
+  },
+  {
+    step: "VI-4",
+    title: "Demander un devis ou entrer en contact",
+    desc: "Il soumet sa demande de devis ou échange directement avec notre équipe pour cadrer son projet.",
+    href: "/contact?type=devis",
+    cta: "Demander un devis",
+  },
+];
+
+const candidatePartnerJourneySteps = [
+  {
+    step: "CA-1",
+    title: "Prendre connaissance de la culture et des PILIERS",
+    desc: "Le candidat ou partenaire prend connaissance des valeurs PILIERS (Professionnalisme, Intégrité, Leadership, Innovation, Engagement, Respect des délais, Synergie) et de la rigueur attendue.",
+    href: "/about#valeurs-piliers",
+    cta: "Découvrir les PILIERS",
+  },
+  {
+    step: "CA-2",
+    title: "Vérifier les opportunités ouvertes",
+    desc: "Il consulte la rubrique Actualités pour vérifier les opportunités de partenariat, appels à candidatures ou recrutements lorsqu'ils sont ouverts.",
+    href: "#liste-actualites",
+    cta: "Voir les actualités",
+  },
+  {
+    step: "CA-3",
+    title: "Identifier le domaine ou le profil concerné",
+    desc: "Il identifie les métiers, prestations ou collaborations correspondant à son expertise (technique, minier, HSE, logistique, gestion, fourniture ou partenariat commercial).",
+    href: "/services",
+    cta: "Explorer les domaines",
+  },
+  {
+    step: "CA-4",
+    title: "Transmettre sa candidature ou proposition",
+    desc: "Il contacte WB MINING SERVICES SARL via la page Contact en précisant l'objet de sa démarche (candidature, partenariat ou apport d'affaires).",
+    href: "/contact",
+    cta: "Nous contacter",
+  },
+];
 
 export default function NewsPage() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [selectedCategory, setSelectedCategory] = useState("Tous");
-  const pathname = usePathname();
+  const [activeCategory, setActiveCategory] = useState<NewsCategoryKey>("all");
+  const [activeJourney, setActiveJourney] = useState<"VI" | "CA">("VI");
 
-  const navLinks = [
-    { name: "Accueil", href: "/" },
-    { name: "À propos", href: "/about" },
-    { name: "Services", href: "/services" },
-    { name: "Secteurs", href: "/sectors" },
-    { name: "Réalisations", href: "/projects" },
-    { name: "Actualités", href: "/news" },
-    { name: "Contact", href: "/contact" },
-  ];
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth > 900) {
+        setMenuOpen(false);
+      }
+    };
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
-  const whatsappNumber = "243979380002";
-  const emailAddress = "contact@wbminingservices.com";
+  const closeMenu = () => setMenuOpen(false);
 
-  const categories = ["Tous", "BTP & Construction", "Service Public", "Sécurité", "RSE & Communauté"];
-
-  const articles = [
-    {
-      id: 1,
-      title: "WB MINING SERVICES renforce sa capacité de production de blocs de ciment à Kolwezi",
-      category: "BTP & Construction",
-      date: "02 Octobre 2026",
-      readTime: "3 min de lecture",
-      author: "Direction Technique",
-      excerpt: "Afin de répondre à la demande croissante des chantiers dans la province du Lualaba, nous avons fait l'acquisition de nouvelles unités mécanisées pour le façonnage de briques et blocs de haute qualité.",
-      featured: true,
-    },
-    {
-      id: 2,
-      title: "Campagne de salubrité publique : Nettoyage grandeur nature des marchés de Kolwezi",
-      category: "Service Public",
-      date: "25 Septembre 2026",
-      readTime: "4 min de lecture",
-      author: "Service Assainissement",
-      excerpt: "Nos équipes d'assainissement se sont mobilisées avec des camions bennes pour évacuer plus de 50 tonnes de déchets dans les grands marchés urbains, en partenariat avec les autorités locales.",
-      featured: false,
-    },
-    {
-      id: 3,
-      title: "Maintenance & nettoyage préventif des caméras de surveillance sur sites industriels",
-      category: "Sécurité",
-      date: "18 Septembre 2026",
-      readTime: "3 min de lecture",
-      author: "Équipe Caméras & IT",
-      excerpt: "La poussière des chantiers peut réduire l'efficacité de vos optiques de 40%. Découvrez nos solutions de nettoyage en hauteur et de réglage préventif des caméras.",
-      featured: false,
-    },
-    {
-      id: 4,
-      title: "Engagement RSE : Création d'emplois locaux et formation des jeunes aux métiers du BTP",
-      category: "RSE & Communauté",
-      date: "10 Septembre 2026",
-      readTime: "5 min de lecture",
-      author: "Ressources Humaines",
-      excerpt: "Fidèle à nos valeurs d'ancrage local, WB MINING SERVICES forme cette année plus de 30 jeunes aux techniques de façonnage de matériaux et d'installation technique.",
-      featured: false,
-    },
-  ];
-
-  const filteredArticles = selectedCategory === "Tous"
-    ? articles
-    : articles.filter(a => a.category === selectedCategory);
+  const filteredNews =
+    activeCategory === "all"
+      ? newsItems
+      : newsItems.filter((item) => item.category === activeCategory);
 
   return (
-    <main className="wb-page">
-      {/* TOPBAR */}
-      <div className="topbar">
-        <div className="topbar-inner">
-          <div className="contact-mini">
-            <span><Phone size={13} fill="currentColor" /> +243 811 203 384</span>
-            <span><Mail size={13} /> {emailAddress}</span>
-            <span><MapPin size={13} fill="currentColor" /> Kolwezi, RDC</span>
-          </div>
-
-          <div className="social-mini">
-            <span>in</span>
-            <span>f</span>
-            <span className="youtube">▶</span>
-            <span className="flag">🇨🇩</span>
-            <span>FR <ChevronDown size={11} /></span>
-          </div>
-        </div>
-      </div>
-
-      {/* NAVBAR */}
-      <header className="navbar">
-        <div className="nav-inner">
-          <Link href="/" className="brand">
+    <div className="wb-page-shell">
+      {/* =========================================================
+          HEADER AVEC BOUTON MENU MOBILE
+      ========================================================== */}
+      <header className="wb-header">
+        <div className="wb-header-inner">
+          <Link
+            href="/"
+            className="wb-brand"
+            aria-label="WB Mining Services SARL - Accueil"
+            onClick={closeMenu}
+          >
             <Image
               src="/logo/wb-mining-services.jpeg"
-              alt="WB Mining Services"
-              width={160}
-              height={50}
+              alt="WB Mining Services SARL"
+              width={185}
+              height={62}
               priority
-              className="logo"
+              className="wb-logo"
             />
           </Link>
 
-          <nav className="nav-links">
-            {navLinks.map((item) => (
-              <Link
-                key={item.name}
-                href={item.href}
-                className={pathname === item.href ? "active" : ""}
-              >
-                {item.name}
-              </Link>
-            ))}
+          <nav className="wb-nav-desktop" aria-label="Navigation principale">
+            {navLinks.map((item) => {
+              const isActive = item.href === "/news";
+              return (
+                <Link
+                  key={item.name}
+                  href={item.href}
+                  className={isActive ? "wb-nav-link is-active" : "wb-nav-link"}
+                >
+                  {item.name}
+                </Link>
+              );
+            })}
           </nav>
 
-          <Link href="/contact#formulaire-contact" className="quote-btn">
-            Demander un devis <ArrowRight size={15} />
-          </Link>
+          <div className="wb-header-actions">
+            <Link href="/contact?type=devis" className="wb-header-cta">
+              Demander un devis
+            </Link>
 
-          <button
-            className="mobile-menu-btn"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Ouvrir le menu"
-          >
-            {menuOpen ? <X size={26} /> : <Menu size={26} />}
-          </button>
-        </div>
-
-        {/* OVERLAY & MOBILE DRAWER */}
-        <div
-          className={`mobile-overlay ${menuOpen ? "open" : ""}`}
-          onClick={() => setMenuOpen(false)}
-        />
-        <div className={`mobile-drawer ${menuOpen ? "open" : ""}`}>
-          <div className="mobile-drawer-header">
-            <span className="mobile-drawer-title">WB MINING SERVICES</span>
-            <button className="mobile-close-btn" onClick={() => setMenuOpen(false)}>
-              <X size={24} />
+            <button
+              type="button"
+              className="wb-burger-btn"
+              aria-label={
+                menuOpen
+                  ? "Fermer le menu de navigation"
+                  : "Ouvrir le menu de navigation"
+              }
+              aria-expanded={menuOpen}
+              aria-controls="mobile-nav-drawer"
+              onClick={() => setMenuOpen((prev) => !prev)}
+            >
+              {menuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
           </div>
-          <nav className="mobile-nav-links">
-            {navLinks.map((item) => (
+        </div>
+
+        <div
+          id="mobile-nav-drawer"
+          className={menuOpen ? "wb-mobile-drawer is-open" : "wb-mobile-drawer"}
+        >
+          <nav className="wb-mobile-nav" aria-label="Navigation mobile">
+            {navLinks.map((item) => {
+              const isActive = item.href === "/news";
+              return (
+                <Link
+                  key={item.name}
+                  href={item.href}
+                  className={isActive ? "wb-mobile-link is-active" : "wb-mobile-link"}
+                  onClick={closeMenu}
+                >
+                  {item.name}
+                </Link>
+              );
+            })}
+            <div className="wb-mobile-cta-wrap">
               <Link
-                key={item.name}
-                href={item.href}
-                className={pathname === item.href ? "active" : ""}
-                onClick={() => setMenuOpen(false)}
+                href="/contact?type=devis"
+                className="wb-mobile-cta"
+                onClick={closeMenu}
               >
-                {item.name}
+                Demander un devis
               </Link>
-            ))}
+              <Link
+                href="/contact"
+                className="wb-mobile-secondary"
+                onClick={closeMenu}
+              >
+                Parler à notre équipe
+              </Link>
+            </div>
           </nav>
-          <div className="mobile-drawer-footer">
-            <a
-              href={`https://wa.me/${whatsappNumber}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="primary-btn full-width"
-            >
-              Discuter sur WhatsApp <ArrowRight size={16} />
-            </a>
-          </div>
         </div>
       </header>
 
-      {/* HERO NEWS */}
-      <section className="news-hero">
-        <div className="news-hero-inner">
-          <div className="eyebrow">ACTUALITÉS & COMMUNIQUÉS</div>
-          <h1>Actualités <span>& Blog</span></h1>
-          <p>Suivez les projets, interventions et innovations de WB MINING SERVICES dans la région du Lualaba.</p>
-        </div>
-      </section>
+      {/* =========================================================
+          CONTENU PRINCIPAL — ACTUALITÉS, PARCOURS VI & CA
+      ========================================================== */}
+      <main className="news-page">
+        {/* Hero */}
+        <section className="news-hero">
+          <div className="news-hero-bg">
+            <Image
+              src="/images/industrie.jpg"
+              alt="Actualités et dynamisme de WB MINING SERVICES SARL"
+              fill
+              priority
+              sizes="100vw"
+              className="news-hero-img"
+            />
+          </div>
+          <div className="news-hero-overlay" />
 
-      {/* CATEGORIES FILTERS */}
-      <section className="news-filter-section">
-        <div className="news-filter-inner">
-          <div className="filter-pills">
-            {categories.map((cat) => (
+          <div className="news-container news-hero-inner">
+            <span className="news-kicker">
+              <span className="news-line-gold" />
+              ACTUALITÉS • WB MINING SERVICES SARL
+            </span>
+            <h1>
+              Informations utiles, communications
+              <strong>et dynamisme opérationnel.</strong>
+            </h1>
+            <p className="news-hero-lead">
+              Faire vivre le site, démontrer le dynamisme de l'entreprise et
+              partager des informations utiles à ses clients, partenaires et
+              prospects, tout en guidant le parcours du visiteur (VI) et du
+              candidat / partenaire (CA).
+            </p>
+            <div className="news-hero-btns">
+              <a href="#liste-actualites" className="news-btn news-btn-gold">
+                Consulter les publications <ArrowRight size={18} />
+              </a>
+              <a href="#parcours-vi-ca" className="news-btn news-btn-ghost">
+                Parcours VI & CA
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* Contenus à publier (6 thématiques) */}
+        <section id="contenus-a-publier" className="news-section">
+          <div className="news-container">
+            <div className="news-head">
+              <span className="news-kicker dark">
+                <span className="news-line-dark" />
+                LIGNE ÉDITORIALE
+              </span>
+              <h2>Contenus publiés dans la rubrique Actualités</h2>
+              <p>
+                Sélectionnez une catégorie pour filtrer les publications
+                disponibles. Les recrutements ou appels à candidatures ne sont
+                affichés que lorsqu'ils sont ouverts.
+              </p>
+            </div>
+
+            <div className="news-filter-bar" role="tablist" aria-label="Filtrer les actualités">
+              {contentCategories.map((cat) => {
+                const IconComp = cat.icon;
+                const isSelected = activeCategory === cat.key;
+                return (
+                  <button
+                    key={cat.key}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    className={
+                      isSelected ? "news-filter-btn is-active" : "news-filter-btn"
+                    }
+                    onClick={() => setActiveCategory(cat.key)}
+                  >
+                    <IconComp size={15} />
+                    <span>{cat.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="news-topics-grid">
+              {contentCategories
+                .filter((c) => c.key !== "all")
+                .map((topic) => {
+                  const IconComp = topic.icon;
+                  return (
+                    <div className="news-topic-card" key={topic.key}>
+                      <span className="news-topic-icon">
+                        <IconComp size={18} />
+                      </span>
+                      <h3>{topic.label}</h3>
+                      <p>{topic.description}</p>
+                    </div>
+                  );
+                })}
+            </div>
+          </div>
+        </section>
+
+        {/* Liste des publications */}
+        <section id="liste-actualites" className="news-section news-muted">
+          <div className="news-container">
+            <div className="news-head">
+              <span className="news-kicker dark">
+                <span className="news-line-dark" />
+                PUBLICATIONS
+              </span>
+              <h2>Dernières actualités et notes utiles</h2>
+            </div>
+
+            {filteredNews.length === 0 ? (
+              <div className="news-empty-box">
+                <p>
+                  Aucune publication ouverte n'est affichée dans cette catégorie
+                  pour le moment.
+                </p>
+                <button
+                  type="button"
+                  className="news-btn news-btn-navy"
+                  onClick={() => setActiveCategory("all")}
+                >
+                  Afficher toutes les publications
+                </button>
+              </div>
+            ) : (
+              <div className="news-articles-grid">
+                {filteredNews.map((item) => (
+                  <article className="news-card" key={item.id}>
+                    {item.imageSrc && (
+                      <div className="news-card-media">
+                        <img
+                          src={item.imageSrc}
+                          alt={item.imageAlt || item.title}
+                          className="news-card-img"
+                        />
+                      </div>
+                    )}
+
+                    <div className="news-card-body">
+                      <div className="news-card-meta">
+                        <span className="news-badge">{item.categoryLabel}</span>
+                        <span className="news-date">
+                          <Calendar size={14} />
+                          {item.date}
+                        </span>
+                      </div>
+
+                      <h3>{item.title}</h3>
+                      <p className="news-excerpt">{item.excerpt}</p>
+
+                      {item.contactHref && item.contactLabel && (
+                        <div className="news-card-footer">
+                          <Link href={item.contactHref} className="news-contact-link">
+                            <Send size={14} />
+                            <span>{item.contactLabel}</span>
+                          </Link>
+                        </div>
+                      )}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+
+        {/* =========================================================
+            PARCOURS DU VI ET PARCOURS DU CA
+        ========================================================== */}
+        <section id="parcours-vi-ca" className="news-section news-navy">
+          <div className="news-container">
+            <div className="news-head light">
+              <span className="news-kicker">
+                <span className="news-line-gold" />
+                ORIENTATION & EXPÉRIENCE UTILISATEUR
+              </span>
+              <h2>Parcours du VI et parcours du CA</h2>
+              <p>
+                Deux parcours clairs pour accompagner le{" "}
+                <strong>Visiteur (VI)</strong> à la recherche de solutions ou de
+                devis, et le <strong>Candidat / Partenaire (CA)</strong> à la
+                recherche d'opportunités, d'un recrutement ouvert ou d'une
+                collaboration.
+              </p>
+            </div>
+
+            <div className="journey-switcher" role="group" aria-label="Choisir un parcours">
               <button
-                key={cat}
-                className={`filter-btn ${selectedCategory === cat ? "active" : ""}`}
-                onClick={() => setSelectedCategory(cat)}
+                type="button"
+                className={
+                  activeJourney === "VI" ? "journey-tab is-active" : "journey-tab"
+                }
+                onClick={() => setActiveJourney("VI")}
               >
-                {cat}
+                <Compass size={17} />
+                <span>Parcours du VI (Visiteur / Client / Prospect)</span>
               </button>
-            ))}
+              <button
+                type="button"
+                className={
+                  activeJourney === "CA" ? "journey-tab is-active" : "journey-tab"
+                }
+                onClick={() => setActiveJourney("CA")}
+              >
+                <Briefcase size={17} />
+                <span>Parcours du CA (Candidat / Partenaire)</span>
+              </button>
+            </div>
+
+            <div className="journey-panels-grid">
+              {/* Colonne Parcours du VI */}
+              <div
+                className={
+                  activeJourney === "VI"
+                    ? "journey-column is-highlighted"
+                    : "journey-column"
+                }
+              >
+                <div className="journey-col-head">
+                  <Compass size={20} />
+                  <h3>Parcours du VI (Visiteur)</h3>
+                </div>
+
+                <div className="journey-steps">
+                  {visitorJourneySteps.map((s) => (
+                    <div className="journey-step-card" key={s.step}>
+                      <span className="journey-step-code">{s.step}</span>
+                      <h4>{s.title}</h4>
+                      <p>{s.desc}</p>
+                      <Link href={s.href} className="journey-step-link">
+                        {s.cta} <ArrowRight size={14} />
+                      </Link>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Colonne Parcours du CA */}
+              <div
+                className={
+                  activeJourney === "CA"
+                    ? "journey-column is-highlighted"
+                    : "journey-column"
+                }
+              >
+                <div className="journey-col-head">
+                  <Briefcase size={20} />
+                  <h3>Parcours du CA (Candidat & Partenaire)</h3>
+                </div>
+
+                <div className="journey-steps">
+                  {candidatePartnerJourneySteps.map((s) => (
+                    <div className="journey-step-card" key={s.step}>
+                      <span className="journey-step-code">{s.step}</span>
+                      <h4>{s.title}</h4>
+                      <p>{s.desc}</p>
+                      <Link href={s.href} className="journey-step-link">
+                        {s.cta} <ArrowRight size={14} />
+                      </Link>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      {/* =========================================================
+          FOOTER PROFESSIONNEL
+      ========================================================== */}
+      <footer className="wb-footer">
+        <div className="news-container wb-footer-grid">
+          <div className="wb-footer-brand">
+            <Image
+              src="/logo/wb-mining-services.jpeg"
+              alt="WB Mining Services SARL"
+              width={175}
+              height={58}
+              className="wb-footer-logo"
+            />
+            <p>
+              Entreprise congolaise multiservices — WB MINING SERVICES SARL
+              accompagne les entreprises minières, industrielles et
+              commerciales, les institutions, les organisations, les
+              entrepreneurs et les particuliers.
+            </p>
+          </div>
+
+          <div className="wb-footer-col">
+            <h3>Navigation</h3>
+            <ul>
+              {navLinks.map((link) => (
+                <li key={link.name}>
+                  <Link href={link.href}>{link.name}</Link>
+                </li>
+              ))}
+              <li>
+                <Link href="/contact">Contact</Link>
+              </li>
+            </ul>
+          </div>
+
+          <div className="wb-footer-col">
+            <h3>Parcours & rubriques</h3>
+            <ul>
+              <li>
+                <a href="#contenus-a-publier">Contenus à publier</a>
+              </li>
+              <li>
+                <a href="#liste-actualites">Publications récentes</a>
+              </li>
+              <li>
+                <a href="#parcours-vi-ca">Parcours du VI et du CA</a>
+              </li>
+              <li>
+                <Link href="/services">Nos 12 services</Link>
+              </li>
+            </ul>
+          </div>
+
+          <div className="wb-footer-col">
+            <h3>Contact</h3>
+            <ul className="wb-footer-contact">
+              <li>
+                <MapPin size={16} />
+                <span>République Démocratique du Congo</span>
+              </li>
+              <li>
+                <Phone size={16} />
+                <span>Ligne directe & support terrain</span>
+              </li>
+              <li>
+                <Mail size={16} />
+                <span>contact@wbminingservices.com</span>
+              </li>
+            </ul>
           </div>
         </div>
-      </section>
 
-      {/* ARTICLES GRID */}
-      <section className="news-grid-section">
-        <div className="news-grid-inner">
-          {filteredArticles.map((art) => (
-            <article key={art.id} className={`news-card ${art.featured ? "featured" : ""}`}>
-              <div className="news-card-badge">
-                <Tag size={12} /> {art.category}
-              </div>
-
-              <div className="news-card-content">
-                <div className="news-meta">
-                  <span><Calendar size={13} /> {art.date}</span>
-                  <span><Clock size={13} /> {art.readTime}</span>
-                </div>
-
-                <h2>{art.title}</h2>
-                <p>{art.excerpt}</p>
-
-                <div className="news-card-footer">
-                  <span className="author"><User size={13} /> {art.author}</span>
-                  <Link href="/contact" className="read-more-link">
-                    En savoir plus <ArrowRight size={14} />
-                  </Link>
-                </div>
-              </div>
-            </article>
-          ))}
+        <div className="wb-footer-bottom">
+          <div className="news-container wb-footer-bottom-inner">
+            <span>
+              © {new Date().getFullYear()} WB MINING SERVICES SARL. Tous droits
+              réservés.
+            </span>
+            <span>Qualité • Sécurité • Fiabilité • Excellence Opérationnelle</span>
+          </div>
         </div>
-      </section>
-
-      {/* FOOTER */}
-      <footer className="footer">
-        <div>© {new Date().getFullYear()} WB MINING SERVICES SARL. Tous droits réservés.</div>
-        <div>Kolwezi, République Démocratique du Congo</div>
       </footer>
-
-      {/* STYLES GLOBAL */}
-      <style jsx global>{`
-        * { box-sizing: border-box; }
-        body { margin: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #071b35; background: #f8fafc; }
-        a { text-decoration: none; color: inherit; }
-
-        /* TOPBAR & NAVBAR */
-        .topbar { height: 36px; background: #071b35; color: white; font-size: 12px; }
-        .topbar-inner { max-width: 1240px; height: 100%; margin: auto; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; }
-        .contact-mini, .social-mini { display: flex; align-items: center; gap: 20px; }
-        .contact-mini span { display: flex; align-items: center; gap: 6px; }
-        .contact-mini svg { color: #facc15; }
-        .social-mini .youtube { background: #facc15; color: #071b35; padding: 2px 6px; border-radius: 4px; font-size: 9px; font-weight: 700; }
-
-        .navbar { height: 80px; background: #fff; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
-        .nav-inner { max-width: 1240px; height: 100%; margin: auto; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; gap: 30px; }
-        .logo { max-height: 52px; width: auto; object-fit: contain; }
-
-        .nav-links { display: flex; gap: 28px; flex: 1; justify-content: center; height: 100%; }
-        .nav-links a { display: flex; align-items: center; font-size: 14px; font-weight: 600; color: #334155; position: relative; }
-        .nav-links a:hover, .nav-links a.active { color: #071b35; font-weight: 700; }
-        .nav-links a.active::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: #facc15; }
-
-        .quote-btn, .primary-btn { background: #facc15; color: #071b35; border-radius: 8px; padding: 12px 22px; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; border: 0; }
-        .mobile-menu-btn { display: none; background: none; border: 0; color: #071b35; cursor: pointer; }
-
-        /* MOBILE DRAWER */
-        .mobile-overlay { position: fixed; inset: 0; background: rgba(7, 27, 53, 0.6); z-index: 998; opacity: 0; pointer-events: none; transition: 0.3s; }
-        .mobile-overlay.open { opacity: 1; pointer-events: auto; }
-        .mobile-drawer { position: fixed; top: 0; right: -100%; width: 82%; max-width: 320px; height: 100vh; background: #071b35; color: white; z-index: 999; padding: 24px; transition: 0.35s; display: flex; flex-direction: column; justify-content: space-between; }
-        .mobile-drawer.open { right: 0; }
-        .mobile-drawer-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 16px; }
-        .mobile-drawer-title { color: #facc15; font-weight: 800; font-size: 14px; }
-        .mobile-close-btn { background: none; border: 0; color: white; cursor: pointer; }
-        .mobile-nav-links { display: flex; flex-direction: column; gap: 16px; margin: 30px 0; }
-        .mobile-nav-links a { font-size: 16px; color: #cbd5e1; font-weight: 600; }
-        .mobile-nav-links a.active { color: #facc15; }
-        .full-width { width: 100%; justify-content: center; }
-
-        /* HERO & FILTERS */
-        .news-hero { background: #021731; color: white; padding: 60px 20px; text-align: center; }
-        .eyebrow { color: #facc15; font-size: 12px; font-weight: 800; letter-spacing: 1.2px; margin-bottom: 10px; }
-        .news-hero h1 { font-size: 38px; font-weight: 800; margin: 0 0 12px; }
-        .news-hero h1 span { color: #facc15; }
-        .news-hero p { color: #cbd5e1; font-size: 15px; margin: 0; }
-
-        .news-filter-section { max-width: 1240px; margin: 30px auto; padding: 0 20px; }
-        .filter-pills { display: flex; gap: 10px; flex-wrap: wrap; }
-        .filter-btn { background: #fff; border: 1px solid #cbd5e1; color: #475569; padding: 8px 18px; border-radius: 20px; font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.2s; }
-        .filter-btn.active, .filter-btn:hover { background: #071b35; color: #facc15; border-color: #071b35; }
-
-        /* GRID */
-        .news-grid-section { max-width: 1240px; margin: 0 auto 80px; padding: 0 20px; }
-        .news-grid-inner { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-        
-        .news-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 12px rgba(0,0,0,0.03); transition: transform 0.2s; }
-        .news-card:hover { transform: translateY(-4px); border-color: #facc15; }
-        .news-card.featured { grid-column: span 3; background: #071b35; color: white; border: none; }
-        .news-card.featured h2 { color: #facc15; font-size: 24px; }
-        .news-card.featured p { color: #cbd5e1; }
-
-        .news-card-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; color: #d97706; background: #fef3c7; padding: 4px 10px; border-radius: 12px; width: fit-content; margin-bottom: 16px; }
-        .news-card.featured .news-card-badge { background: rgba(250,204,21,0.2); color: #facc15; }
-
-        .news-meta { display: flex; gap: 16px; font-size: 12px; color: #94a3b8; margin-bottom: 12px; }
-        .news-meta span { display: flex; align-items: center; gap: 5px; }
-
-        .news-card h2 { font-size: 18px; font-weight: 800; margin: 0 0 10px; color: #071b35; line-height: 1.3; }
-        .news-card p { font-size: 13px; color: #64748b; margin: 0 0 20px; line-height: 1.5; }
-
-        .news-card-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; border-top: 1px solid #f1f5f9; font-size: 12px; }
-        .news-card.featured .news-card-footer { border-color: rgba(255,255,255,0.1); }
-        .author { color: #94a3b8; display: flex; align-items: center; gap: 5px; }
-        .read-more-link { font-weight: 800; color: #071b35; display: flex; align-items: center; gap: 5px; }
-        .news-card.featured .read-more-link { color: #facc15; }
-
-        /* FOOTER */
-        .footer { background: #071b35; color: #94a3b8; display: flex; justify-content: space-between; padding: 24px max(20px, calc((100% - 1240px)/2)); font-size: 12px; }
-
-        @media (max-width: 1024px) {
-          .news-grid-inner { grid-template-columns: repeat(2, 1fr); }
-          .news-card.featured { grid-column: span 2; }
-        }
-        @media (max-width: 900px) {
-          .nav-links, .quote-btn { display: none; }
-          .mobile-menu-btn { display: flex; }
-        }
-        @media (max-width: 640px) {
-          .topbar { display: none; }
-          .news-grid-inner { grid-template-columns: 1fr; }
-          .news-card.featured { grid-column: span 1; }
-          .footer { flex-direction: column; text-align: center; gap: 8px; }
-        }
-      `}</style>
-    </main>
+    </div>
   );
 }
